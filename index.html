@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에듀케레 영수학원 중등 영어 분석지 | 미래엔(최) 중3 1~2단원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--gold:#c8a84b;--gold-light:#e8d08b;--navy-light:#2d3f6b;--bg:#f5f4ef;--white:#ffffff;--green:#2e7d32;--red:#c62828;--gray:#888;--border:#ddd;--sidebar-w:220px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:#222;min-height:100vh;}
+#header{background:var(--navy);color:var(--white);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+#header .brand{display:flex;align-items:center;gap:12px;}
+#header .brand .logo-text{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+#header .brand h1{font-size:17px;font-weight:700;color:var(--white);}
+#header .badge{background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+#layout{display:flex;min-height:calc(100vh - 55px);}
+#sidebar{width:var(--sidebar-w);background:var(--navy);padding:20px 0;flex-shrink:0;position:sticky;top:55px;height:calc(100vh - 55px);overflow-y:auto;}
+.sidebar-title{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:0 18px 12px;font-weight:700;border-bottom:1px solid rgba(200,168,75,0.3);margin-bottom:8px;}
+.sidebar-item{display:block;width:100%;padding:11px 18px;text-align:left;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.7);font-size:12.5px;font-family:'Noto Sans KR',sans-serif;border-left:3px solid transparent;transition:all 0.2s;}
+.sidebar-item:hover{color:var(--gold);background:rgba(200,168,75,0.08);}
+.sidebar-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(200,168,75,0.12);font-weight:700;}
+.sidebar-item .unit-meta{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;}
+#main{flex:1;padding:28px 32px;max-width:900px;}
+.unit-panel{display:none;}.unit-panel.active{display:block;}
+.unit-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--white);border-radius:10px;padding:20px 26px;margin-bottom:22px;}
+.unit-header .pub{color:var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.unit-header h2{font-size:20px;font-weight:700;}
+.tabs{display:flex;gap:4px;margin-bottom:22px;flex-wrap:wrap;}
+.tab-btn{background:var(--white);border:2px solid var(--border);color:#555;padding:8px 14px;border-radius:6px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all 0.2s;}
+.tab-btn:hover{border-color:var(--gold);color:var(--navy);}
+.tab-btn.active{background:var(--navy);border-color:var(--navy);color:var(--white);font-weight:700;}
+.tab-content{display:none;}.tab-content.active{display:block;}
+.section-title{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:22px 0 14px;}
+.sent-block{background:var(--white);border:1.5px solid var(--navy);border-radius:8px;padding:14px 16px;margin-bottom:14px;}
+.sent-num{display:inline-block;background:var(--navy);color:var(--white);font-size:11px;font-weight:700;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;margin-right:6px;}
+.sent-en{font-family:'EB Garamond',serif;font-size:16px;color:var(--navy);line-height:1.6;display:inline;}
+.sent-slash{font-size:12.5px;color:#555;margin:8px 0 4px;padding:4px 8px;border-left:3px solid var(--gold-light);background:#fffdf5;}
+.sent-kr{font-size:12.5px;color:#444;padding-left:8px;margin-top:4px;}
+.grammar-note{margin-top:10px;padding:8px 12px;background:#f0f4ff;border-radius:6px;font-size:12px;line-height:1.7;}
+.grammar-note .label{font-weight:700;color:var(--navy);}
+.grammar-note .arrow{color:var(--gold);}
+.grammar-note .star{color:#e67e22;}
+.bullet-intro{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:14px;}
+.bullet-intro li{font-family:'EB Garamond',serif;font-size:15px;color:var(--navy);margin-bottom:8px;line-height:1.7;list-style:disc;margin-left:18px;}
+.bullet-intro li .kr{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#555;display:block;}
+.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.vocab-card{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:12px 14px;border-left:4px solid var(--navy);}
+.vocab-word{font-size:15px;font-weight:700;color:var(--navy);font-family:'EB Garamond',serif;}
+.vocab-pos{font-size:10px;background:var(--gold);color:var(--navy);padding:1px 6px;border-radius:10px;margin-left:6px;font-weight:700;}
+.vocab-meaning{font-size:13px;color:#333;margin:4px 0;}
+.vocab-ex{font-size:11.5px;color:#666;font-style:italic;font-family:'EB Garamond',serif;}
+.expr-card{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px;border-left:4px solid var(--gold);}
+.expr-phrase{font-size:14px;font-weight:700;color:var(--navy);font-family:'EB Garamond',serif;}
+.expr-meaning{font-size:12.5px;color:#444;margin:3px 0;}
+.expr-ex{font-size:11.5px;color:#666;font-style:italic;}
+.grammar-box{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.grammar-title{font-size:15px;font-weight:700;color:var(--navy);border-bottom:2px dashed var(--gold);padding-bottom:8px;margin-bottom:12px;}
+.grammar-desc{font-size:13px;line-height:1.8;color:#333;margin-bottom:10px;}
+.grammar-ex{background:#f8f9ff;border-left:4px solid var(--navy);padding:8px 14px;border-radius:0 6px 6px 0;font-family:'EB Garamond',serif;font-size:14px;margin:6px 0;}
+.grammar-ex-kr{font-size:12px;color:#666;margin-top:2px;font-family:'Noto Sans KR',sans-serif;padding-left:14px;}
+.quiz-item{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.6;}
+.quiz-type-badge{display:inline-block;font-size:10px;background:var(--navy);color:var(--gold);padding:2px 8px;border-radius:10px;margin-right:6px;font-weight:700;}
+.choice-btn{display:block;width:100%;text-align:left;background:#f8f8f8;border:1.5px solid var(--border);border-radius:6px;padding:8px 12px;margin:5px 0;font-size:13px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all 0.15s;}
+.choice-btn:hover{border-color:var(--gold);background:#fffdf5;}
+.choice-btn.correct{background:#e8f5e9;border-color:var(--green);color:var(--green);font-weight:700;}
+.choice-btn.wrong{background:#ffebee;border-color:var(--red);color:var(--red);}
+.feedback{font-size:12px;margin-top:8px;padding:6px 10px;border-radius:6px;}
+.feedback.correct{background:#e8f5e9;color:var(--green);}
+.feedback.wrong{background:#ffebee;color:var(--red);}
+.reset-btn{background:none;border:1.5px solid var(--gray);color:var(--gray);font-size:11px;padding:3px 10px;border-radius:12px;cursor:pointer;margin-top:8px;font-family:'Noto Sans KR',sans-serif;}
+.reset-btn:hover{border-color:var(--navy);color:var(--navy);}
+.fill-input{border:none;border-bottom:2px solid var(--navy);font-family:'EB Garamond',serif;font-size:15px;width:150px;text-align:center;background:transparent;outline:none;color:var(--navy);padding:0 4px;}
+.fill-input.correct{border-color:var(--green);color:var(--green);}
+.fill-input.wrong{border-color:var(--red);color:var(--red);}
+.check-btn{background:var(--navy);color:var(--white);border:none;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:8px;font-family:'Noto Sans KR',sans-serif;}
+.check-btn:hover{background:var(--navy-light);}
+.writing-lines{margin:10px 0;}
+.writing-line{display:block;width:100%;height:32px;border-bottom:1.5px solid var(--navy);margin-bottom:6px;background:transparent;}
+.toggle-ans-btn{background:var(--gold);color:var(--navy);border:none;padding:7px 16px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px;font-family:'Noto Sans KR',sans-serif;}
+.model-ans{display:none;background:#fffdf0;border:1.5px solid var(--gold);border-radius:8px;padding:12px 16px;margin-top:10px;font-size:13px;line-height:1.8;}
+.ans-table{width:100%;border-collapse:collapse;margin-bottom:18px;}
+.ans-table th{background:var(--navy);color:var(--white);padding:8px 12px;font-size:12.5px;}
+.ans-table td{border:1px solid var(--border);padding:8px 12px;font-size:12.5px;}
+.ans-table tr:nth-child(even) td{background:#f9f9f9;}
+.hint-text{font-size:12px;color:#888;margin-top:6px;}
+@media(max-width:700px){#sidebar{width:160px;}#main{padding:16px 14px;}.vocab-grid{grid-template-columns:1fr;}}
+@media(max-width:520px){#layout{flex-direction:column;}#sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;padding:10px;gap:4px;}.sidebar-item{width:auto;border-left:none;border-bottom:2px solid transparent;padding:7px 10px;font-size:11px;}.sidebar-item.active{border-bottom-color:var(--gold);border-left:none;}.sidebar-title{display:none;}}
+</style>
+<script>
+function showUnit(id){
+  var panels=document.querySelectorAll('.unit-panel');
+  for(var i=0;i<panels.length;i++)panels[i].classList.remove('active');
+  var items=document.querySelectorAll('.sidebar-item');
+  for(var i=0;i<items.length;i++)items[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  var btn=document.querySelector('[data-unit="'+id+'"]');
+  if(btn)btn.classList.add('active');
+  if(window.scrollY>100)window.scrollTo({top:0,behavior:'smooth'});
+}
+function showTab(unitId,tabIndex){
+  var tabs=document.querySelectorAll('#'+unitId+' .tab-content');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+  var btns=document.querySelectorAll('#'+unitId+' .tab-btn');
+  for(var i=0;i<btns.length;i++)btns[i].classList.remove('active');
+  tabs[tabIndex].classList.add('active');
+  btns[tabIndex].classList.add('active');
+}
+function checkChoice(el,correct,feedbackId,containerId){
+  var allBtns=document.getElementById(containerId).querySelectorAll('.choice-btn');
+  for(var i=0;i<allBtns.length;i++){allBtns[i].disabled=true;allBtns[i].classList.remove('correct','wrong');}
+  var isCorrect=el.getAttribute('data-val')===correct;
+  el.classList.add(isCorrect?'correct':'wrong');
+  if(!isCorrect){for(var j=0;j<allBtns.length;j++){if(allBtns[j].getAttribute('data-val')===correct)allBtns[j].classList.add('correct');}}
+  var fb=document.getElementById(feedbackId);
+  if(fb){fb.className='feedback '+(isCorrect?'correct':'wrong');fb.style.display='block';}
+}
+function checkFill(inputId,correct,feedbackId){
+  var inp=document.getElementById(inputId);
+  var val=inp.value.trim().toLowerCase();
+  var ans=correct.toLowerCase();
+  var isCorrect=val===ans;
+  inp.classList.remove('correct','wrong');
+  inp.classList.add(isCorrect?'correct':'wrong');
+  var fb=document.getElementById(feedbackId);
+  if(fb){fb.className='feedback '+(isCorrect?'correct':'wrong');fb.textContent=isCorrect?'✓ 정답입니다!':'✗ 오답. 정답: '+correct;fb.style.display='block';}
+}
+function resetQuiz(containerId,inputIds){
+  var container=document.getElementById(containerId);
+  var btns=container.querySelectorAll('.choice-btn');
+  for(var i=0;i<btns.length;i++){btns[i].disabled=false;btns[i].classList.remove('correct','wrong');}
+  var fbs=container.querySelectorAll('.feedback');
+  for(var i=0;i<fbs.length;i++)fbs[i].style.display='none';
+  if(inputIds){for(var i=0;i<inputIds.length;i++){var inp=document.getElementById(inputIds[i]);if(inp){inp.value='';inp.classList.remove('correct','wrong');}}}
+}
+function toggleAns(btnEl,targetId){
+  var el=document.getElementById(targetId);
+  if(el.style.display==='block'){el.style.display='none';btnEl.textContent='📋 모범답안 보기';}
+  else{el.style.display='block';btnEl.textContent='▲ 모범답안 닫기';}
+}
+</script>
+</head>
+<body>
+<div id="header">
+  <div class="brand">
+    <div>
+      <div class="logo-text">Educare Academy</div>
+      <h1>에듀케레 영수학원 중등 영어 분석지</h1>
+    </div>
+  </div>
+  <span class="badge">중3 · 미래엔(최)</span>
+</div>
+<div id="layout">
+<nav id="sidebar">
+  <div class="sidebar-title">단원 목록</div>
+  <button class="sidebar-item active" data-unit="unit1" onclick="showUnit('unit1')">Lesson 1<div class="unit-meta">미래엔(최) · 중3</div></button>
+  <button class="sidebar-item" data-unit="unit2" onclick="showUnit('unit2')">Lesson 2<div class="unit-meta">미래엔(최) · 중3</div></button>
+</nav>
+<main id="main">
+<!-- ===================== UNIT 1 ===================== -->
+<div class="unit-panel active" id="unit1">
+<div class="unit-header">
+  <div class="pub">미래엔(최) · 중학교 3학년</div>
+  <h2>Lesson 1 — Teens in Action</h2>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('unit1',0)">① 본문분석</button>
+  <button class="tab-btn" onclick="showTab('unit1',1)">② 핵심단어·표현</button>
+  <button class="tab-btn" onclick="showTab('unit1',2)">③ 주요문법</button>
+  <button class="tab-btn" onclick="showTab('unit1',3)">④ 문법연습</button>
+  <button class="tab-btn" onclick="showTab('unit1',4)">⑤ 본문이해</button>
+  <button class="tab-btn" onclick="showTab('unit1',5)">⑥ 서술형</button>
+  <button class="tab-btn" onclick="showTab('unit1',6)">⑦ 정답지</button>
+</div>
+
+<!-- ① 본문분석 -->
+<div class="tab-content active">
+
+<div class="section-title">📘 대화문 1-1</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">G: What are you doing this weekend?</span><div class="sent-slash">What / are you doing / this weekend? → 무엇을 / 너는 하고 있니 / 이번 주말에?</div><div class="sent-kr">이번 주말에 뭐 해?</div><div class="grammar-note"><span class="label">◆ 현재진행형의 미래 용법</span><br><span class="arrow">▶</span> "are you doing"은 가까운 미래의 예정된 계획을 묻는 표현<br><span class="star">★</span> be동사 + V-ing = 확정된 미래 계획</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">B: I'm thinking of doing some volunteer work at the child-care center.</span><div class="sent-slash">I'm thinking of / doing some volunteer work / at the child-care center. → 나는 생각 중이야 / 봉사 활동을 하는 것을 / 탁아소에서</div><div class="sent-kr">나는 탁아소에서 봉사 활동을 할까 생각 중이야.</div><div class="grammar-note"><span class="label">◆ think of + 동명사</span><br><span class="arrow">▶</span> "thinking of doing" — 전치사 of 뒤에 동명사<br><span class="star">★</span> think of/about + V-ing: ~할 것을 고려하다</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">G: What would you do there?</span><div class="sent-slash">What / would you do / there? → 무엇을 / 너는 할 것이니 / 거기서?</div><div class="sent-kr">거기서 뭘 할 것 같아?</div><div class="grammar-note"><span class="label">◆ 조동사 would (추측·의향)</span><br><span class="star">★</span> would는 will보다 부드럽고 가능성이 열린 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">B: I would probably read some books to the children.</span><div class="sent-slash">I would probably / read some books / to the children. → 나는 아마 / 책을 읽어줄 것 같아 / 아이들에게</div><div class="sent-kr">나는 아마도 아이들에게 책을 읽어 줄 것 같아.</div><div class="grammar-note"><span class="label">◆ would + probably</span><br><span class="star">★</span> read A to B: B에게 A를 읽어 주다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">G: That sounds interesting. Can I join you?</span><div class="sent-slash">That sounds interesting. / Can I join you? → 그거 재미있겠다. / 나도 함께 가도 될까?</div><div class="sent-kr">그거 재미있겠는데. 나도 같이 가도 돼?</div><div class="grammar-note"><span class="label">◆ sound + 형용사 (감각동사·2형식)</span><br><span class="star">★</span> Can I + 동사원형?: 허락을 구하는 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">B: Of course.</span><div class="sent-slash">Of course. → 물론이지.</div><div class="sent-kr">물론이지.</div><div class="grammar-note"><span class="label">◆ Of course (허락·동의)</span><br><span class="star">★</span> Sure. / Certainly.도 같은 의미의 동의 표현</div></div>
+
+<div class="section-title">📘 대화문 1-2</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">B: What are you going to read for the book review homework?</span><div class="sent-slash">What / are you going to read / for the book review homework? → 무엇을 / 읽을 예정이니 / 독후감 숙제를 위해?</div><div class="sent-kr">독후감 숙제로 뭐 읽을 예정이야?</div><div class="grammar-note"><span class="label">◆ be going to (예정된 미래)</span><br><span class="star">★</span> will과 달리 이미 결정된 계획에 사용</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">G: I'm thinking of reading a book about young leaders.</span><div class="sent-slash">I'm thinking of / reading a book / about young leaders. → 나는 생각 중이야 / 책 읽는 것을 / 젊은 지도자들에 대한</div><div class="sent-kr">젊은 지도자들에 관한 책을 읽을까 생각 중이야.</div><div class="grammar-note"><span class="label">◆ think of + 동명사</span><br><span class="star">★</span> be thinking of + V-ing: 지금 고려 중인 계획</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">B: Good idea. I have the perfect book for you.</span><div class="sent-slash">Good idea. / I have / the perfect book / for you. → 좋은 생각이야. / 나한테 있어 / 딱 맞는 책이 / 너에게</div><div class="sent-kr">좋은 생각이야. 네게 딱 맞는 책이 있어.</div><div class="grammar-note"><span class="label">◆ the perfect + 명사 (강조)</span><br><span class="star">★</span> '바로 그것, 딱 맞는'의 강조 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">G: Oh, could you lend it to me?</span><div class="sent-slash">Could you / lend it / to me? → 해줄 수 있어? / 그것을 빌려 / 나에게?</div><div class="sent-kr">오, 나한테 빌려줄 수 있어?</div><div class="grammar-note"><span class="label">◆ Could you ~? (정중한 부탁)</span><br><span class="star">★</span> lend A to B = B에게 A를 빌려주다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">B: Sure. I'll bring it tomorrow.</span><div class="sent-slash">Sure. / I'll bring it / tomorrow. → 물론. / 가져올게 / 내일.</div><div class="sent-kr">물론이야. 내일 가져올게.</div><div class="grammar-note"><span class="label">◆ will (즉흥적 결정)</span><br><span class="star">★</span> 지금 막 결정한 의지 → will 사용 (be going to ×)</div></div>
+
+<div class="section-title">📘 대화문 2-1</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">G: Dad, I'm a bit hungry. Is there anything to eat?</span><div class="sent-slash">Dad, / I'm a bit hungry. / Is there / anything to eat? → 아빠, / 저 좀 배고파요. / 있나요? / 먹을 것이?</div><div class="sent-kr">아빠, 저 좀 배고픈데요. 먹을 것 있어요?</div><div class="grammar-note"><span class="label">◆ anything to eat (to부정사 형용사적 용법)</span><br><span class="star">★</span> -thing + to V: '~할 것' / to eat이 anything을 뒤에서 수식</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">M: Do you want me to cook tteokbokki for you?</span><div class="sent-slash">Do you want / me to cook tteokbokki / for you? → 원하니? / 내가 떡볶이를 요리하기를 / 너를 위해?</div><div class="sent-kr">내가 너한테 떡볶이 해줄까?</div><div class="grammar-note"><span class="label">◆ want + 목적어 + to부정사 (5형식)</span><br><span class="arrow">▶</span> "want me to cook" — O=me, O.C.=to cook<br><span class="star">★</span> '(목적어)가 ~하기를 원하다'</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">G: That'd be great. I love tteokbokki.</span><div class="sent-slash">That'd be great. / I love tteokbokki. → 그러면 좋겠어요. / 저는 떡볶이 정말 좋아해요.</div><div class="sent-kr">그러면 정말 좋겠어요. 저 떡볶이 완전 좋아해요.</div><div class="grammar-note"><span class="label">◆ That'd = That would</span><br><span class="star">★</span> That would be great. = 제안을 기꺼이 수락할 때 쓰는 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">M: O.K. Give me a few minutes.</span><div class="sent-slash">O.K. / Give me / a few minutes. → 알겠어. / 줘 / 나에게 몇 분을.</div><div class="sent-kr">알겠어. 잠깐만 기다려.</div><div class="grammar-note"><span class="label">◆ Give me + 시간 (명령문)</span><br><span class="star">★</span> a few minutes = 잠깐, 몇 분</div></div>
+
+<div class="section-title">📘 대화문 2-3</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">B: Sujin, can you help us?</span><div class="sent-slash">Sujin, / can you help us? → 수진아, / 우리를 도와줄 수 있어?</div><div class="sent-kr">수진아, 우리 좀 도와줄 수 있어?</div><div class="grammar-note"><span class="label">◆ Can you ~? (친근한 부탁)</span><br><span class="star">★</span> Could you보다 덜 격식적인 부탁 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">G: Sure. What can I do for you?</span><div class="sent-slash">Sure. / What can I do / for you? → 물론. / 무엇을 할 수 있을까? / 너를 위해?</div><div class="sent-kr">물론이야. 내가 뭘 해줄 수 있어?</div><div class="grammar-note"><span class="label">◆ What can I do for you?</span><br><span class="star">★</span> '내가 무엇을 도와드릴까요?' — 일상·서비스 상황 모두 사용</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">B: We're going to ask the school to make a parking space for bicycles.</span><div class="sent-slash">We're going to ask / the school / to make a parking space / for bicycles. → 우리는 요청할 것이야 / 학교에 / 주차 공간을 만들어 달라고 / 자전거를 위한</div><div class="sent-kr">우리는 학교에 자전거 주차 공간을 만들어 달라고 요청할 거야.</div><div class="grammar-note"><span class="label">◆ ask + 목적어 + to부정사 (5형식)</span><br><span class="star">★</span> ask + O + to-V: '(목적어)에게 ~해달라고 요청하다'</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">G: That's a great idea. Do you want me to help you collect signatures from students?</span><div class="sent-slash">That's a great idea. / Do you want me / to help you collect signatures / from students? → 정말 좋은 생각이야. / 내가 해주기를 원해? / 서명 모으는 것을 도와주는 것을 / 학생들에게서</div><div class="sent-kr">정말 좋은 생각이야. 내가 학생들에게서 서명 받는 것을 도와줄까?</div><div class="grammar-note"><span class="label">◆ want me to help you collect (복합 5형식)</span><br><span class="star">★</span> help + 목적어 + 동사원형(원형부정사): '~가 …하도록 돕다'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">B: That would help us a lot. Thanks!</span><div class="sent-slash">That would help us / a lot. / Thanks! → 그게 우리에게 많은 도움이 될 것 같아. / 많이. / 고마워!</div><div class="sent-kr">그게 우리한테 큰 도움이 될 거야. 고마워!</div><div class="grammar-note"><span class="label">◆ would (부드러운 추측)</span><br><span class="star">★</span> "That would help" = 확신보다 가능성 강조의 공손한 표현</div></div>
+
+<div class="section-title">📘 대화문 2-4</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Suho: Anna, do you have any children's books you don't read any longer?</span><div class="sent-slash">Anna, / do you have / any children's books / you don't read any longer? → 안나야, / 가지고 있어? / 어린이 책들을 / 더 이상 읽지 않는</div><div class="sent-kr">안나야, 더 이상 읽지 않는 어린이 책 있어?</div><div class="grammar-note"><span class="label">◆ 목적격 관계대명사 생략</span><br><span class="arrow">▶</span> "books (that/which) you don't read" — 목적격 관계대명사 생략<br><span class="star">★</span> any longer = no longer = '더 이상 ~않다'</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">Anna: Sure. Why?</span><div class="sent-slash">Sure. / Why? → 물론. / 왜?</div><div class="sent-kr">물론이야. 왜?</div><div class="grammar-note"><span class="label">◆ 단독 의문사 Why?</span><br><span class="star">★</span> 단어 하나로도 완전한 의문문 성립 (구어체)</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">Suho: I'm thinking of sending some books to children in Africa.</span><div class="sent-slash">I'm thinking of / sending some books / to children in Africa. → 나는 생각 중이야 / 책을 보내는 것을 / 아프리카의 아이들에게</div><div class="sent-kr">나는 아프리카 아이들에게 책을 보낼까 생각 중이야.</div><div class="grammar-note"><span class="label">◆ think of + 동명사</span><br><span class="star">★</span> send A to B: B에게 A를 보내다</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">My aunt told me that they need books to read.</span><div class="sent-slash">My aunt / told me / that they need books / to read. → 나의 이모가 / 나에게 말했어 / 그들이 책이 필요하다고 / 읽을</div><div class="sent-kr">이모가 나한테 그 아이들이 읽을 책이 필요하다고 말해줬어.</div><div class="grammar-note"><span class="label">◆ tell + 목적어 + that절 (간접화법)</span><br><span class="star">★</span> books to read: to부정사의 형용사적 용법 (books를 수식)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">Anna: Good idea, Suho! Wait, aren't your books in Korean?</span><div class="sent-slash">Good idea, Suho! / Wait, / aren't your books / in Korean? → 좋은 생각이야, 수호야! / 잠깐, / 네 책들은 / 한국어로 되어있지 않아?</div><div class="sent-kr">좋은 생각이야, 수호야! 잠깐, 네 책 한국어 아니야?</div><div class="grammar-note"><span class="label">◆ 부정 의문문 (확인·놀람)</span><br><span class="star">★</span> "aren't your books…?" — 사실 확인 또는 놀라움 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">Suho: Oh, that's a problem.</span><div class="sent-slash">Oh, / that's a problem. → 오, / 그게 문제네.</div><div class="sent-kr">오, 그게 문제네.</div><div class="grammar-note"><span class="label">◆ That's a problem. (문제 인식)</span><br><span class="star">★</span> 문제가 생겼을 때 자연스럽게 쓰는 구어 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">Anna: Well, how about translating them into English?</span><div class="sent-slash">Well, / how about / translating them / into English? → 음, / 어떨까? / 그것들을 번역하는 것은 / 영어로?</div><div class="sent-kr">음, 그것들을 영어로 번역하는 건 어때?</div><div class="grammar-note"><span class="label">◆ How about + 동명사? (제안)</span><br><span class="star">★</span> How about / What about + V-ing: '~하는 건 어때?'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">Suho: Translating? That's a great idea, Anna.</span><div class="sent-slash">Translating? / That's a great idea, Anna. → 번역하는 거? / 정말 좋은 생각이야, 안나야.</div><div class="sent-kr">번역이라고? 정말 좋은 생각이야, 안나야.</div><div class="grammar-note"><span class="label">◆ 반복 확인형 동명사 단독 사용</span><br><span class="star">★</span> 상대방 말을 되묻거나 놀라움을 표현할 때 동명사 단독 사용 가능</div></div>
+
+<div class="sent-block"><span class="sent-num">⑨</span><span class="sent-en">Anna: Do you want me to help you?</span><div class="sent-slash">Do you want / me to help you? → 원해? / 내가 너를 돕는 것을?</div><div class="sent-kr">내가 도와줄까?</div><div class="grammar-note"><span class="label">◆ want + 목적어 + to부정사</span><br><span class="star">★</span> Do you want me to + 동사원형? = '내가 ~해줄까?'의 제안</div></div>
+
+<div class="sent-block"><span class="sent-num">⑩</span><span class="sent-en">Suho: Sure. If we run into any difficult expressions, let's ask our English teacher for help.</span><div class="sent-slash">Sure. / If we run into / any difficult expressions, / let's ask our English teacher / for help. → 물론. / 만약 우리가 만나게 되면 / 어떤 어려운 표현들을, / 영어 선생님께 부탁하자 / 도움을</div><div class="sent-kr">물론이지. 어려운 표현이 나오면 영어 선생님께 도움을 구하자.</div><div class="grammar-note"><span class="label">◆ run into (어려움에 부딪히다)</span><br><span class="star">★</span> ask A for B: A에게 B를 요청하다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑪</span><span class="sent-en">Anna: O.K. It's really great that we can help the children in Africa.</span><div class="sent-slash">O.K. / It's really great / that we can help / the children in Africa. → 좋아. / 정말 멋진 일이야 / 우리가 도울 수 있다는 것이 / 아프리카의 아이들을</div><div class="sent-kr">좋아. 우리가 아프리카 아이들을 도울 수 있다니 정말 멋진 일이야.</div><div class="grammar-note"><span class="label">◆ It ~ that절 (가주어·진주어)</span><br><span class="arrow">▶</span> It = 형식주어, that절 = 진주어<br><span class="star">★</span> It is + 형용사 + that S + V</div></div>
+
+<div class="section-title">📗 본문 1 — Teens in Action (도입)</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Many young people are making the world a better place.</span><div class="sent-slash">Many young people / are making / the world / a better place. → 많은 젊은이들이 / 만들고 있다 / 세상을 / 더 나은 곳으로</div><div class="sent-kr">많은 젊은이들이 세상을 더 나은 곳으로 만들고 있다.</div><div class="grammar-note"><span class="label">◆ make + O + O.C. (5형식)</span><br><span class="star">★</span> make the world a better place — 목적격 보어로 명사구 사용</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">For example, Carter and Olivia Ries have become leaders in saving animals.</span><div class="sent-slash">For example, / Carter and Olivia Ries / have become / leaders / in saving animals. → 예를 들어, / 카터와 올리비아 리스는 / ~이 되었다 / 지도자들이 / 동물을 구하는 분야에서</div><div class="sent-kr">예를 들어, 카터와 올리비아 리스는 동물 구조 분야의 리더가 되었다.</div><div class="grammar-note"><span class="label">◆ 현재완료 (결과)</span><br><span class="star">★</span> have become: 과거 변화의 결과가 현재까지 이어짐</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">Although they are only teenagers, they have actually made a difference in the world.</span><div class="sent-slash">Although they are only teenagers, / they have actually made / a difference / in the world. → 비록 그들은 10대에 불과하지만, / 그들은 실제로 만들었다 / 변화를 / 세상에</div><div class="sent-kr">비록 십 대에 불과하지만, 그들은 실제로 세상에 변화를 만들어냈다.</div><div class="grammar-note"><span class="label">◆ Although (양보 접속사)</span><br><span class="star">★</span> make a difference: 변화를 만들다, 중요한 역할을 하다</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">How were they able to do that?</span><div class="sent-slash">How / were they able / to do that? → 어떻게 / 그들은 할 수 있었을까? / 그것을?</div><div class="sent-kr">그들은 어떻게 그것을 할 수 있었을까?</div><div class="grammar-note"><span class="label">◆ be able to (과거의 능력·성취)</span><br><span class="star">★</span> were able to = could의 의미; 과거 능력 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">Let's hear from Carter.</span><div class="sent-slash">Let's hear / from Carter. → 들어보자 / 카터에게서.</div><div class="sent-kr">카터의 이야기를 들어보자.</div><div class="grammar-note"><span class="label">◆ Let's (청유문)</span><br><span class="star">★</span> hear from: ~에게서 이야기를 듣다</div></div>
+
+<div class="section-title">📗 본문 2 — Teens in Action</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">When I was five, my little sister Olivia and I each adopted a cheetah.</span><div class="sent-slash">When I was five, / my little sister Olivia and I / each adopted / a cheetah. → 내가 다섯 살이었을 때, / 내 여동생 올리비아와 나는 / 각각 입양했다 / 치타 한 마리를</div><div class="sent-kr">내가 다섯 살이었을 때, 여동생 올리비아와 나는 각각 치타 한 마리를 입양했다.</div><div class="grammar-note"><span class="label">◆ when절 (시간 부사절)</span><br><span class="star">★</span> each: '각각' — 주어가 둘 이상일 때 개별 행동 강조</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">Did we raise cheetahs at home?</span><div class="sent-slash">Did we raise / cheetahs / at home? → 우리가 키웠을까? / 치타를 / 집에서?</div><div class="sent-kr">우리가 집에서 치타를 키웠을까?</div><div class="grammar-note"><span class="label">◆ 수사 의문문 (Rhetorical Question)</span><br><span class="star">★</span> 답을 기대하지 않고 강조·관심 유도를 위해 쓰는 의문문</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">No, we donated to a charity that protects wild cheetahs in South Africa.</span><div class="sent-slash">No, / we donated / to a charity / that protects wild cheetahs / in South Africa. → 아니, / 우리는 기부했다 / 자선단체에 / 야생 치타를 보호하는 / 남아프리카에서</div><div class="sent-kr">아니, 우리는 남아프리카에서 야생 치타를 보호하는 자선단체에 기부했다.</div><div class="grammar-note"><span class="label">◆ 주격 관계대명사 that</span><br><span class="star">★</span> donate to: ~에 기부하다</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">Our parents told us that if we did not protect them, we might not be able to see cheetahs in the near future.</span><div class="sent-slash">Our parents told us / that if we did not protect them, / we might not be able to see cheetahs / in the near future. → 부모님이 우리에게 말씀하셨다 / 만약 우리가 그들을 보호하지 않으면, / 우리는 치타를 볼 수 없을지도 모른다고 / 가까운 미래에</div><div class="sent-kr">부모님은 우리가 보호하지 않으면 가까운 미래에 치타를 볼 수 없을지도 모른다고 말씀하셨다.</div><div class="grammar-note"><span class="label">◆ 조건 if절 + might not</span><br><span class="star">★</span> in the near future: 가까운 미래에</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">We soon became interested in helping other endangered animals.</span><div class="sent-slash">We soon became interested / in helping / other endangered animals. → 우리는 곧 관심을 갖게 되었다 / 돕는 것에 / 다른 멸종 위기 동물들을</div><div class="sent-kr">우리는 곧 다른 멸종 위기 동물들을 돕는 것에 관심을 갖게 되었다.</div><div class="grammar-note"><span class="label">◆ be interested in + 동명사</span><br><span class="star">★</span> 전치사 in 뒤에 동명사; endangered: 멸종 위기의</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">A few years later, with help from our parents, we created a non-profit organization to protect them.</span><div class="sent-slash">A few years later, / with help from our parents, / we created / a non-profit organization / to protect them. → 몇 년 후, / 부모님의 도움으로, / 우리는 만들었다 / 비영리 단체를 / 그들을 보호하기 위한</div><div class="sent-kr">몇 년 후, 부모님의 도움을 받아 우리는 그들을 보호하기 위한 비영리 단체를 만들었다.</div><div class="grammar-note"><span class="label">◆ to부정사의 목적 용법</span><br><span class="star">★</span> to protect them: '~하기 위해'의 목적 (= in order to protect)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">We wanted the next generation to be able to see these animals, so we named our organization One More Generation.</span><div class="sent-slash">We wanted / the next generation / to be able to see these animals, / so we named our organization / One More Generation. → 우리는 원했다 / 다음 세대가 / 이 동물들을 볼 수 있기를, / 그래서 우리는 단체의 이름을 지었다 / 원 모어 제너레이션이라고</div><div class="sent-kr">우리는 다음 세대가 이 동물들을 볼 수 있기를 바라, 단체 이름을 '원 모어 제너레이션'이라고 지었다.</div><div class="grammar-note"><span class="label">◆ want + O + to-V / name + O + O.C. (5형식)</span><br><span class="star">★</span> name A B: A를 B라고 이름 짓다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">We also studied endangered animals and educated our friends about them.</span><div class="sent-slash">We also studied / endangered animals / and educated our friends / about them. → 우리는 또한 공부했다 / 멸종 위기 동물들에 대해 / 그리고 우리 친구들을 교육했다 / 그것들에 대해</div><div class="sent-kr">우리는 또한 멸종 위기 동물들을 공부하고 친구들에게 알렸다.</div><div class="grammar-note"><span class="label">◆ and 병렬 구조</span><br><span class="star">★</span> studied … and educated — 같은 주어에 두 동사 병렬 연결</div></div>
+
+<div class="section-title">📗 본문 3 — Teens in Action</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Then one day, a terrible oil spill occurred in the Gulf of Mexico.</span><div class="sent-slash">Then one day, / a terrible oil spill / occurred / in the Gulf of Mexico. → 그러던 어느 날, / 끔찍한 기름 유출이 / 발생했다 / 멕시코만에서</div><div class="sent-kr">그러던 어느 날, 멕시코만에서 끔찍한 기름 유출 사고가 발생했다.</div><div class="grammar-note"><span class="label">◆ occur (자동사: 발생하다)</span><br><span class="star">★</span> occur = happen; 목적어 없이 단독으로 쓰임</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">A lot of sea animals were completely covered with oil, and they were dying.</span><div class="sent-slash">A lot of sea animals / were completely covered / with oil, / and they were dying. → 많은 바다 동물들이 / 완전히 뒤덮였다 / 기름으로, / 그리고 그들은 죽어가고 있었다</div><div class="sent-kr">많은 바다 동물들이 기름으로 완전히 뒤덮여 죽어가고 있었다.</div><div class="grammar-note"><span class="label">◆ be covered with (수동태)</span><br><span class="star">★</span> be covered with: ~으로 뒤덮이다</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">We had to do something.</span><div class="sent-slash">We / had to do / something. → 우리는 / 해야만 했다 / 뭔가를.</div><div class="sent-kr">우리는 뭔가를 해야만 했다.</div><div class="grammar-note"><span class="label">◆ had to (과거의 의무)</span><br><span class="star">★</span> had to + 동사원형: must의 과거형</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">We started collecting animal rescue supplies such as pet carrying cages and rubber gloves from everyone in our neighborhood.</span><div class="sent-slash">We started / collecting animal rescue supplies / such as pet carrying cages and rubber gloves / from everyone in our neighborhood. → 우리는 시작했다 / 동물 구조 물품을 모으기를 / 예를 들어 이동장과 고무장갑 같은 / 우리 동네 모든 사람들에게서</div><div class="sent-kr">우리는 동네 모든 사람들에게서 이동장과 고무장갑 같은 동물 구조 물품을 모으기 시작했다.</div><div class="grammar-note"><span class="label">◆ start + 동명사</span><br><span class="star">★</span> such as: 예를 들면 (= for example)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">Four months later, our family drove to the Gulf of Mexico to deliver what we collected and helped to save the animals.</span><div class="sent-slash">Four months later, / our family drove / to the Gulf of Mexico / to deliver / what we collected / and helped to save the animals. → 4개월 후, / 우리 가족은 차를 몰았다 / 멕시코만으로 / 전달하기 위해 / 우리가 모은 것을 / 그리고 동물들을 구하는 것을 도왔다</div><div class="sent-kr">4개월 후, 우리 가족은 모은 물품들을 전달하고 동물들을 구하기 위해 멕시코만으로 차를 몰았다.</div><div class="grammar-note"><span class="label">◆ 관계대명사 what (선행사 포함)</span><br><span class="star">★</span> what we collected = the things that we collected</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">While we were working there, we learned something very useful.</span><div class="sent-slash">While we were working there, / we learned / something very useful. → 우리가 거기서 일하는 동안, / 우리는 배웠다 / 매우 유용한 무언가를</div><div class="sent-kr">그곳에서 일하는 동안, 우리는 매우 유용한 것을 배웠다.</div><div class="grammar-note"><span class="label">◆ while (동시 진행 접속사)</span><br><span class="star">★</span> -thing + 형용사: 형용사가 -thing 뒤에 위치 (후치 수식)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">When we put mayonnaise into a turtle's throat, the turtle threw up.</span><div class="sent-slash">When we put / mayonnaise / into a turtle's throat, / the turtle threw up. → 우리가 넣었을 때 / 마요네즈를 / 거북이의 목구멍에, / 거북이가 토했다</div><div class="sent-kr">거북이 목구멍에 마요네즈를 넣으면, 거북이가 토해냈다.</div><div class="grammar-note"><span class="label">◆ throw up (구동사: 구토하다)</span><br><span class="star">★</span> put A into B: B에 A를 넣다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">That way, we were able to get oil out of turtles.</span><div class="sent-slash">That way, / we were able to / get oil / out of turtles. → 그 방법으로, / 우리는 할 수 있었다 / 기름을 빼내는 것을 / 거북이들에게서</div><div class="sent-kr">그 방법으로, 우리는 거북이 몸에서 기름을 빼낼 수 있었다.</div><div class="grammar-note"><span class="label">◆ be able to (과거 능력)</span><br><span class="star">★</span> get A out of B: B에서 A를 꺼내다/빼내다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑨</span><span class="sent-en">I never knew mayonnaise could be used to save animals!</span><div class="sent-slash">I never knew / mayonnaise could be used / to save animals! → 나는 전혀 몰랐다 / 마요네즈가 사용될 수 있다는 것을 / 동물을 구하기 위해!</div><div class="sent-kr">마요네즈가 동물을 구하는 데 쓰일 수 있다는 걸 전혀 몰랐다!</div><div class="grammar-note"><span class="label">◆ 조동사 + 수동태 + to부정사</span><br><span class="star">★</span> could be used to save: 조동사 + be p.p. + 목적의 to부정사</div></div>
+
+<div class="section-title">📗 본문 4 — Teens in Action</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">On our last day, we met a marine life specialist.</span><div class="sent-slash">On our last day, / we met / a marine life specialist. → 우리의 마지막 날에, / 우리는 만났다 / 해양 생물 전문가를</div><div class="sent-kr">마지막 날, 우리는 해양 생물 전문가를 만났다.</div><div class="grammar-note"><span class="label">◆ 시간 전치사 on</span><br><span class="star">★</span> on + 특정일: on our last day, on Monday 등</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">She told us that plastic waste is more dangerous to sea animals than oil spills are.</span><div class="sent-slash">She told us / that plastic waste / is more dangerous / to sea animals / than oil spills are. → 그녀는 우리에게 말했다 / 플라스틱 쓰레기가 / 더 위험하다고 / 바다 동물들에게 / 기름 유출보다</div><div class="sent-kr">그녀는 플라스틱 쓰레기가 기름 유출보다 바다 동물들에게 더 위험하다고 말했다.</div><div class="grammar-note"><span class="label">◆ 비교급 more ~ than</span><br><span class="star">★</span> be dangerous to: ~에게 위험하다</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">A lot of sea animals and sea birds die from eating plastic waste.</span><div class="sent-slash">A lot of sea animals and sea birds / die / from eating plastic waste. → 많은 바다 동물들과 바닷새들이 / 죽는다 / 플라스틱 쓰레기를 먹어서</div><div class="sent-kr">많은 바다 동물들과 바닷새들이 플라스틱 쓰레기를 먹어서 죽는다.</div><div class="grammar-note"><span class="label">◆ die from + 동명사 (원인)</span><br><span class="star">★</span> from + V-ing: 원인을 나타내는 전치사구</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">After we came home, we created an educational project about how to reduce plastic waste.</span><div class="sent-slash">After we came home, / we created / an educational project / about how to reduce plastic waste. → 집에 돌아온 후, / 우리는 만들었다 / 교육 프로젝트를 / 플라스틱 쓰레기를 줄이는 방법에 관한</div><div class="sent-kr">집에 돌아온 후, 우리는 플라스틱 쓰레기를 줄이는 방법에 관한 교육 프로젝트를 만들었다.</div><div class="grammar-note"><span class="label">◆ how to + 동사원형 (의문사 + to부정사)</span><br><span class="star">★</span> '~하는 방법'; 전치사 about의 목적어 역할</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">In addition to this, our organization continues to do various projects to save animals.</span><div class="sent-slash">In addition to this, / our organization continues / to do various projects / to save animals. → 이것 외에도, / 우리 단체는 계속한다 / 다양한 프로젝트를 하는 것을 / 동물을 구하기 위한</div><div class="sent-kr">이것 외에도, 우리 단체는 동물을 구하기 위한 다양한 프로젝트를 계속 진행한다.</div><div class="grammar-note"><span class="label">◆ In addition to (~에 더하여)</span><br><span class="star">★</span> continue to-V: 계속 ~하다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">Although we started small, we are making a big difference.</span><div class="sent-slash">Although we started small, / we are making / a big difference. → 비록 우리는 작게 시작했지만, / 우리는 만들고 있다 / 큰 변화를</div><div class="sent-kr">비록 작게 시작했지만, 우리는 큰 변화를 만들어내고 있다.</div><div class="grammar-note"><span class="label">◆ Although (양보 접속사)</span><br><span class="star">★</span> make a big difference: 큰 영향을 미치다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">What you do today can change the world, so take that first step!</span><div class="sent-slash">What you do today / can change the world, / so take that first step! → 오늘 네가 하는 것이 / 세상을 바꿀 수 있다, / 그러니 그 첫걸음을 내디뎌라!</div><div class="sent-kr">오늘 네가 하는 일이 세상을 바꿀 수 있으니, 첫걸음을 내디뎌라!</div><div class="grammar-note"><span class="label">◆ What절 주어 (관계대명사 what)</span><br><span class="arrow">▶</span> What you do today = The thing that you do today<br><span class="star">★</span> take the first step: 첫발을 내딛다 (관용 표현)</div></div>
+
+</div><!-- end 본문분석 tab -->
+
+<!-- ② 핵심단어·표현 -->
+<div class="tab-content">
+<div class="section-title">📌 핵심 어휘</div>
+<div class="vocab-grid">
+  <div class="vocab-card"><span class="vocab-word">volunteer</span><span class="vocab-pos">n/v</span><div class="vocab-meaning">봉사(하다), 자원봉사자</div><div class="vocab-ex">She does volunteer work every weekend.</div></div>
+  <div class="vocab-card"><span class="vocab-word">adopt</span><span class="vocab-pos">v</span><div class="vocab-meaning">입양하다, 채택하다</div><div class="vocab-ex">They adopted a dog from the shelter.</div></div>
+  <div class="vocab-card"><span class="vocab-word">donate</span><span class="vocab-pos">v</span><div class="vocab-meaning">기부하다, 기증하다</div><div class="vocab-ex">We donated money to the charity.</div></div>
+  <div class="vocab-card"><span class="vocab-word">endangered</span><span class="vocab-pos">adj</span><div class="vocab-meaning">멸종 위기에 처한</div><div class="vocab-ex">Tigers are endangered animals.</div></div>
+  <div class="vocab-card"><span class="vocab-word">non-profit</span><span class="vocab-pos">adj</span><div class="vocab-meaning">비영리의</div><div class="vocab-ex">They work for a non-profit organization.</div></div>
+  <div class="vocab-card"><span class="vocab-word">generation</span><span class="vocab-pos">n</span><div class="vocab-meaning">세대</div><div class="vocab-ex">The next generation will face new challenges.</div></div>
+  <div class="vocab-card"><span class="vocab-word">occur</span><span class="vocab-pos">v</span><div class="vocab-meaning">발생하다, 일어나다</div><div class="vocab-ex">An accident occurred on the highway.</div></div>
+  <div class="vocab-card"><span class="vocab-word">rescue</span><span class="vocab-pos">n/v</span><div class="vocab-meaning">구조(하다)</div><div class="vocab-ex">They organized an animal rescue team.</div></div>
+  <div class="vocab-card"><span class="vocab-word">deliver</span><span class="vocab-pos">v</span><div class="vocab-meaning">전달하다, 배달하다</div><div class="vocab-ex">We delivered supplies to the victims.</div></div>
+  <div class="vocab-card"><span class="vocab-word">specialist</span><span class="vocab-pos">n</span><div class="vocab-meaning">전문가</div><div class="vocab-ex">She is a marine life specialist.</div></div>
+  <div class="vocab-card"><span class="vocab-word">reduce</span><span class="vocab-pos">v</span><div class="vocab-meaning">줄이다, 감소시키다</div><div class="vocab-ex">We must reduce plastic waste.</div></div>
+  <div class="vocab-card"><span class="vocab-word">difference</span><span class="vocab-pos">n</span><div class="vocab-meaning">차이; 변화 (make a ~)</div><div class="vocab-ex">Small actions can make a difference.</div></div>
+</div>
+<div class="section-title">📌 주요 표현</div>
+<div class="expr-card"><span class="expr-phrase">make a difference</span><div class="expr-meaning">변화를 만들다, 중요한 역할을 하다</div><div class="expr-ex">Even small acts can make a difference in someone's life.</div></div>
+<div class="expr-card"><span class="expr-phrase">think of + V-ing</span><div class="expr-meaning">~할 것을 고려하다</div><div class="expr-ex">I'm thinking of joining the club.</div></div>
+<div class="expr-card"><span class="expr-phrase">run into</span><div class="expr-meaning">~에 부딪히다(어려움), 우연히 만나다</div><div class="expr-ex">We ran into some problems during the project.</div></div>
+<div class="expr-card"><span class="expr-phrase">in addition to</span><div class="expr-meaning">~에 더하여, ~외에도</div><div class="expr-ex">In addition to English, she speaks French.</div></div>
+<div class="expr-card"><span class="expr-phrase">be covered with</span><div class="expr-meaning">~으로 뒤덮이다</div><div class="expr-ex">The ground was covered with snow.</div></div>
+<div class="expr-card"><span class="expr-phrase">take the first step</span><div class="expr-meaning">첫걸음을 내딛다</div><div class="expr-ex">You need to take the first step and talk to her.</div></div>
+</div><!-- end tab 1 -->
+
+<!-- ③ 주요문법 -->
+<div class="tab-content">
+<div class="grammar-box">
+  <div class="grammar-title">① want / ask + 목적어 + to부정사 (5형식)</div>
+  <div class="grammar-desc"><b>want / ask + 목적어 + to + 동사원형</b> — '목적어가 ~하기를 원하다/요청하다'<br>목적어는 to부정사의 의미상 주어가 됩니다.</div>
+  <div class="grammar-ex">Do you want <u>me</u> to cook tteokbokki for you?</div>
+  <div class="grammar-ex-kr">내가 너를 위해 떡볶이를 요리해 줄까?</div>
+  <div class="grammar-ex">My teacher asked <u>me</u> to give a presentation.</div>
+  <div class="grammar-ex-kr">선생님은 내가 발표하도록 요청하셨다.</div>
+</div>
+<div class="grammar-box">
+  <div class="grammar-title">② think of / How about + 동명사(V-ing)</div>
+  <div class="grammar-desc">전치사 <b>of / about</b> 뒤에는 반드시 <b>동명사(V-ing)</b>를 씁니다.<br><b>be thinking of V-ing</b> = ~할 것을 고려 중이다 / <b>How about V-ing?</b> = ~하는 건 어때?</div>
+  <div class="grammar-ex">I'm thinking of <u>sending</u> some books to children in Africa.</div>
+  <div class="grammar-ex-kr">나는 아프리카 아이들에게 책을 보낼까 생각 중이야.</div>
+  <div class="grammar-ex">How about <u>translating</u> them into English?</div>
+  <div class="grammar-ex-kr">그것들을 영어로 번역하는 건 어때?</div>
+</div>
+<div class="grammar-box">
+  <div class="grammar-title">③ 관계대명사 what / that</div>
+  <div class="grammar-desc"><b>what</b>: 선행사 포함, '~하는 것' — 주어·목적어 역할<br><b>that</b>: 선행사 뒤에서 수식 (주격/목적격)</div>
+  <div class="grammar-ex"><u>What</u> you do today can change the world.</div>
+  <div class="grammar-ex-kr">오늘 네가 하는 것이 세상을 바꿀 수 있다.</div>
+  <div class="grammar-ex">We donated to a charity <u>that</u> protects wild cheetahs.</div>
+  <div class="grammar-ex-kr">야생 치타를 보호하는 자선단체에 기부했다.</div>
+</div>
+</div><!-- end tab 2 -->
+
+<!-- ④ 문법연습 -->
+<div class="tab-content">
+<div class="section-title">📝 문법 연습문제</div>
+<div class="quiz-item" id="u1gq1"><div class="quiz-q"><span class="quiz-type-badge">빈칸채우기</span> 1. My mom wants me _______ (clean) my room every day.</div><input class="fill-input" id="u1gq1_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u1gq1_inp','to clean','u1gq1_fb')">확인</button><div class="feedback" id="u1gq1_fb" style="display:none"></div><div class="hint-text">💡 해설: want + 목적어 + <b>to부정사</b></div><button class="reset-btn" onclick="resetQuiz('u1gq1',['u1gq1_inp'])">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq2"><div class="quiz-q"><span class="quiz-type-badge">선다형</span> 2. She asked the student _______ the answer on the board.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u1gq2_fb','u1gq2')">① write</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u1gq2_fb','u1gq2')">② to write</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u1gq2_fb','u1gq2')">③ writing</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u1gq2_fb','u1gq2')">④ written</button><div class="feedback" id="u1gq2_fb" style="display:none">✓ 정답: ② to write — ask + 목적어 + to부정사</div><button class="reset-btn" onclick="resetQuiz('u1gq2')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq3"><div class="quiz-q"><span class="quiz-type-badge">빈칸채우기</span> 3. I'm thinking of _______ (join) the volunteer club.</div><input class="fill-input" id="u1gq3_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u1gq3_inp','joining','u1gq3_fb')">확인</button><div class="feedback" id="u1gq3_fb" style="display:none"></div><div class="hint-text">💡 해설: think of 뒤에는 반드시 <b>동명사(V-ing)</b></div><button class="reset-btn" onclick="resetQuiz('u1gq3',['u1gq3_inp'])">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq4"><div class="quiz-q"><span class="quiz-type-badge">틀린 곳 고치기</span> 4. 밑줄 친 부분 중 어법상 틀린 것은?<br><br>How about ①<u>to go</u> to the park after school? We can ②<u>bring</u> some food ③<u>to share</u> with our ④<u>friends</u>.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'a','u1gq4_fb','u1gq4')">① to go</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'a','u1gq4_fb','u1gq4')">② bring</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'a','u1gq4_fb','u1gq4')">③ to share</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'a','u1gq4_fb','u1gq4')">④ friends</button><div class="feedback" id="u1gq4_fb" style="display:none">✓ 정답: ① to go → going — How about 뒤에는 동명사</div><button class="reset-btn" onclick="resetQuiz('u1gq4')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq5"><div class="quiz-q"><span class="quiz-type-badge">선다형</span> 5. 빈칸에 알맞은 것은?<br><br>_______ you do today can change the world.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'c','u1gq5_fb','u1gq5')">① That</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'c','u1gq5_fb','u1gq5')">② Which</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'c','u1gq5_fb','u1gq5')">③ What</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'c','u1gq5_fb','u1gq5')">④ Who</button><div class="feedback" id="u1gq5_fb" style="display:none">✓ 정답: ③ What — 선행사 없이 '~하는 것'의 의미로 주어 역할</div><button class="reset-btn" onclick="resetQuiz('u1gq5')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq6"><div class="quiz-q"><span class="quiz-type-badge">문장완성</span> 6. 빈칸을 채우시오.<br><br>우리는 야생 동물을 보호하는 단체에 기부했다.<br>→ We donated to an organization _______ protects wild animals.</div><input class="fill-input" id="u1gq6_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u1gq6_inp','that','u1gq6_fb')">확인</button><div class="feedback" id="u1gq6_fb" style="display:none"></div><div class="hint-text">💡 해설: organization 수식 → 주격 관계대명사 that</div><button class="reset-btn" onclick="resetQuiz('u1gq6',['u1gq6_inp'])">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1gq7"><div class="quiz-q"><span class="quiz-type-badge">틀린 곳 고치기</span> 7. 밑줄 친 부분 중 어법상 틀린 것은?<br><br>We delivered ①<u>that</u> we collected to the animals. They ②<u>were</u> in need of ③<u>our</u> ④<u>help</u>.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'a','u1gq7_fb','u1gq7')">① that</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'a','u1gq7_fb','u1gq7')">② were</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'a','u1gq7_fb','u1gq7')">③ our</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'a','u1gq7_fb','u1gq7')">④ help</button><div class="feedback" id="u1gq7_fb" style="display:none">✓ 정답: ① that → what — 선행사 없이 목적어 역할 → what</div><button class="reset-btn" onclick="resetQuiz('u1gq7')">↺ 다시 풀기</button></div>
+</div><!-- end tab 3 -->
+
+<!-- ⑤ 본문이해 -->
+<div class="tab-content">
+<div class="section-title">📖 본문이해 문제</div>
+<div class="quiz-item" id="u1rq1"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 1. Carter and Olivia actually raised cheetahs at their home.</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'F','u1rq1_fb','u1rq1')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'F','u1rq1_fb','u1rq1')">F (거짓)</button><div class="feedback" id="u1rq1_fb" style="display:none">✓ 정답: F — 집에서 치타를 기른 것이 아니라, 치타 보호 자선단체에 기부했습니다.</div><button class="reset-btn" onclick="resetQuiz('u1rq1')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq2"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 2. Carter and Olivia created an organization called "One More Generation" to protect endangered animals.</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'T','u1rq2_fb','u1rq2')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'T','u1rq2_fb','u1rq2')">F (거짓)</button><div class="feedback" id="u1rq2_fb" style="display:none">✓ 정답: T — "we created a non-profit organization … named One More Generation."</div><button class="reset-btn" onclick="resetQuiz('u1rq2')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq3"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 3. According to the marine life specialist, oil spills are more dangerous to sea animals than plastic waste.</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'F','u1rq3_fb','u1rq3')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'F','u1rq3_fb','u1rq3')">F (거짓)</button><div class="feedback" id="u1rq3_fb" style="display:none">✓ 정답: F — 플라스틱 쓰레기가 기름 유출보다 더 위험하다고 했습니다.</div><button class="reset-btn" onclick="resetQuiz('u1rq3')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq4"><div class="quiz-q"><span class="quiz-type-badge">내용일치</span> 4. Carter와 Olivia가 멕시코만에서 거북이를 도운 방법은?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'c','u1rq4_fb','u1rq4')">① 기름을 닦아내는 천을 이용했다.</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'c','u1rq4_fb','u1rq4')">② 비누물로 씻어냈다.</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'c','u1rq4_fb','u1rq4')">③ 거북이 목구멍에 마요네즈를 넣어 토하게 했다.</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'c','u1rq4_fb','u1rq4')">④ 전문가가 알려준 약품을 사용했다.</button><div class="feedback" id="u1rq4_fb" style="display:none">✓ 정답: ③ — "When we put mayonnaise into a turtle's throat, the turtle threw up."</div><button class="reset-btn" onclick="resetQuiz('u1rq4')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq5"><div class="quiz-q"><span class="quiz-type-badge">내용일치</span> 5. 다음 중 본문 내용과 일치하지 않는 것은?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'d','u1rq5_fb','u1rq5')">① 카터와 올리비아는 10대 청소년이다.</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'d','u1rq5_fb','u1rq5')">② 그들은 남아프리카의 치타를 보호하는 단체에 기부했다.</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'d','u1rq5_fb','u1rq5')">③ 그들은 동네에서 동물 구조 물품을 모았다.</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'d','u1rq5_fb','u1rq5')">④ 그들은 기름 유출에 대한 교육 프로젝트를 만들었다.</button><div class="feedback" id="u1rq5_fb" style="display:none">✓ 정답: ④ — 교육 프로젝트는 기름 유출이 아닌 <b>플라스틱 쓰레기 줄이는 방법</b>에 관한 것이었습니다.</div><button class="reset-btn" onclick="resetQuiz('u1rq5')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq6"><div class="quiz-q"><span class="quiz-type-badge">순서배열</span> 6. Carter와 Olivia의 활동을 시간 순서에 맞게 배열하시오.<br><br>(A) 멕시코만으로 가서 동물을 구했다.<br>(B) 비영리 단체 One More Generation을 만들었다.<br>(C) 동물 구조 물품을 모으기 시작했다.<br>(D) 다섯 살에 치타를 입양했다.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u1rq6_fb','u1rq6')">① D-C-A-B</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u1rq6_fb','u1rq6')">② D-B-C-A</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u1rq6_fb','u1rq6')">③ B-D-C-A</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u1rq6_fb','u1rq6')">④ D-C-B-A</button><div class="feedback" id="u1rq6_fb" style="display:none">✓ 정답: ② D-B-C-A — 치타입양→단체설립→물품모집→멕시코만방문</div><button class="reset-btn" onclick="resetQuiz('u1rq6')">↺ 다시 풀기</button></div>
+<div class="quiz-item" id="u1rq7"><div class="quiz-q"><span class="quiz-type-badge">빈칸완성</span> 7. 빈칸에 알맞은 단어는?<br><br>Carter and Olivia named their organization "One More Generation" because they wanted the next _______ to be able to see these animals.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u1rq7_fb','u1rq7')">① organization</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u1rq7_fb','u1rq7')">② generation</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u1rq7_fb','u1rq7')">③ volunteer</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u1rq7_fb','u1rq7')">④ specialist</button><div class="feedback" id="u1rq7_fb" style="display:none">✓ 정답: ② generation — 단체 이름의 의미 그대로 '다음 세대'</div><button class="reset-btn" onclick="resetQuiz('u1rq7')">↺ 다시 풀기</button></div>
+</div><!-- end tab 4 -->
+
+<!-- ⑥ 서술형 -->
+<div class="tab-content">
+<div class="section-title">✏️ 서술형</div>
+<div class="quiz-item"><div class="quiz-q"><b>서술형 1.</b> Carter와 Olivia가 단체 이름을 "One More Generation"으로 지은 이유를 <b>우리말</b>로 쓰시오.<br><span style="font-size:12px;color:#888;">조건: 본문 내용을 바탕으로 2문장 이내</span></div><div class="writing-lines"><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span></div><button class="toggle-ans-btn" onclick="toggleAns(this,'u1ans1')">📋 모범답안 보기</button><div class="model-ans" id="u1ans1"><b>모범답안:</b> Carter와 Olivia는 다음 세대도 멸종 위기 동물들을 볼 수 있기를 원했기 때문에 단체 이름을 "One More Generation(한 세대 더)"이라고 지었다. 이 이름에는 동물들이 한 세대 이상 더 살아남기를 바라는 마음이 담겨 있다.</div></div>
+<div class="quiz-item"><div class="quiz-q"><b>서술형 2.</b> 다음 조건에 맞게 영어 문장을 완성하시오.<br><span style="font-size:12px;color:#888;">조건: ① want + 목적어 + to부정사 구조 활용 ② 30단어 내외 ③ Carter의 입장에서 작성</span><br><br><span style="font-family:'EB Garamond',serif;font-size:15px;color:var(--navy);">We created One More Generation because we wanted ___________________________.</span></div><div class="writing-lines"><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span></div><button class="toggle-ans-btn" onclick="toggleAns(this,'u1ans2')">📋 모범답안 보기</button><div class="model-ans" id="u1ans2"><b>모범답안:</b> We created One More Generation because we wanted <u>the next generation to be able to see these endangered animals. We also wanted to educate people about the importance of protecting wildlife.</u></div></div>
+</div><!-- end tab 5 -->
+
+<!-- ⑦ 정답지 -->
+<div class="tab-content">
+<div class="section-title">✅ 문법 연습문제 정답 (④)</div>
+<table class="ans-table"><tr><th>문항</th><th>정답</th><th>핵심 포인트</th></tr><tr><td>1</td><td>to clean</td><td>want + 목적어 + to부정사</td></tr><tr><td>2</td><td>② to write</td><td>ask + 목적어 + to부정사</td></tr><tr><td>3</td><td>joining</td><td>think of + 동명사</td></tr><tr><td>4</td><td>① to go → going</td><td>How about + 동명사</td></tr><tr><td>5</td><td>③ What</td><td>관계대명사 what (선행사 포함, 주어 역할)</td></tr><tr><td>6</td><td>that</td><td>주격 관계대명사 that</td></tr><tr><td>7</td><td>① that → what</td><td>선행사 없음 → what</td></tr></table>
+<div class="section-title">✅ 본문이해 문제 정답 (⑤)</div>
+<table class="ans-table"><tr><th>문항</th><th>정답</th><th>근거</th></tr><tr><td>1 (T/F)</td><td>F</td><td>자선단체에 기부 (집에서 사육 ×)</td></tr><tr><td>2 (T/F)</td><td>T</td><td>One More Generation 설립 (본문 2)</td></tr><tr><td>3 (T/F)</td><td>F</td><td>플라스틱 쓰레기가 더 위험 (본문 4)</td></tr><tr><td>4 (객관식)</td><td>③</td><td>마요네즈로 기름 토하게 함 (본문 3)</td></tr><tr><td>5 (객관식)</td><td>④</td><td>플라스틱 쓰레기 관련 프로젝트 (기름 유출 ×)</td></tr><tr><td>6 (순서)</td><td>② D-B-C-A</td><td>치타입양→단체설립→물품모집→방문</td></tr><tr><td>7 (빈칸)</td><td>② generation</td><td>One More Generation의 의미</td></tr></table>
+<div class="section-title">✅ 서술형 모범답안 (⑥)</div>
+<div class="grammar-box"><div class="grammar-title">서술형 1</div><div class="grammar-desc">Carter와 Olivia는 다음 세대도 멸종 위기에 처한 동물들을 볼 수 있기를 원했기 때문에, 단체 이름을 "One More Generation(한 세대 더)"으로 지었다. 이 이름에는 동물들이 적어도 한 세대 더 살아남기를 바라는 소망이 담겨 있다.</div></div>
+<div class="grammar-box"><div class="grammar-title">서술형 2</div><div class="grammar-ex">We created One More Generation because we wanted the next generation to be able to see these endangered animals. We also wanted to educate people about the importance of protecting wildlife.</div><div class="grammar-ex-kr">우리는 다음 세대가 이 멸종 위기 동물들을 볼 수 있기를 원했기 때문에 단체를 설립했다.</div></div>
+</div><!-- end tab 6 -->
+
+</div><!-- end unit1 -->
+<!-- ===================== UNIT 2 ===================== -->
+<div class="unit-panel" id="unit2">
+<div class="unit-header">
+  <div class="pub">미래엔(최) · 중학교 3학년</div>
+  <h2>Lesson 2 — Treasures for Three Gods</h2>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('unit2',0)">① 본문분석</button>
+  <button class="tab-btn" onclick="showTab('unit2',1)">② 핵심단어·표현</button>
+  <button class="tab-btn" onclick="showTab('unit2',2)">③ 주요문법</button>
+  <button class="tab-btn" onclick="showTab('unit2',3)">④ 문법연습</button>
+  <button class="tab-btn" onclick="showTab('unit2',4)">⑤ 본문이해</button>
+  <button class="tab-btn" onclick="showTab('unit2',5)">⑥ 서술형</button>
+  <button class="tab-btn" onclick="showTab('unit2',6)">⑦ 정답지</button>
+</div>
+
+<!-- ① 본문분석 -->
+<div class="tab-content active">
+
+<div class="section-title">📘 대화문 1</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">W: Is it your first time visiting Korea, Mike?</span><div class="sent-slash">Is it / your first time / visiting Korea, Mike? → 이것이 / 처음인가요? / 한국을 방문하는 것이, 마이크?</div><div class="sent-kr">마이크, 한국 방문은 처음인가요?</div><div class="grammar-note"><span class="label">◆ It is one's first time + V-ing (동명사)</span><br><span class="arrow">▶</span> "first time visiting" — 첫 경험을 표현<br><span class="star">★</span> It is the first time + (that) S have p.p. / V-ing 둘 다 가능</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">M: Yes, it is. I've always wanted to come to Seoul.</span><div class="sent-slash">Yes, it is. / I've always wanted / to come to Seoul. → 네, 그렇습니다. / 나는 항상 원해왔습니다 / 서울에 오는 것을.</div><div class="sent-kr">네, 그렇습니다. 저는 항상 서울에 오고 싶었어요.</div><div class="grammar-note"><span class="label">◆ 현재완료 + always (지속)</span><br><span class="arrow">▶</span> "I've always wanted" — 과거부터 현재까지 계속된 소망<br><span class="star">★</span> have/has + p.p.: 현재완료 (지속·경험·결과·완료)</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">W: What made you come here?</span><div class="sent-slash">What / made you / come here? → 무엇이 / 너로 하여금 하게 했나? / 여기에 오도록?</div><div class="sent-kr">무엇이 당신을 여기에 오게 했나요?</div><div class="grammar-note"><span class="label">◆ make + 목적어 + 동사원형 (사역동사, 5형식)</span><br><span class="arrow">▶</span> "made you come" — 사역동사 make + O + 원형부정사<br><span class="star">★</span> make + O + V원형: '(목적어)로 하여금 ~하게 하다'</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">M: I'm really into Korean TV shows. I'm going to go to the places I saw on TV.</span><div class="sent-slash">I'm really into / Korean TV shows. / I'm going to go / to the places / I saw on TV. → 나는 정말 빠져있어요 / 한국 TV 드라마에. / 나는 갈 예정이에요 / 그 장소들에 / TV에서 본</div><div class="sent-kr">저는 한국 드라마에 정말 빠져 있어요. TV에서 봤던 장소들에 갈 예정이에요.</div><div class="grammar-note"><span class="label">◆ be into (관심·열중) / 목적격 관계대명사 생략</span><br><span class="arrow">▶</span> "places (that/which) I saw on TV" — 목적격 관계대명사 생략<br><span class="star">★</span> be into: ~에 빠져 있다, 관심이 많다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">W: Have fun!</span><div class="sent-slash">Have fun! → 즐거운 시간 보내세요!</div><div class="sent-kr">즐거운 시간 보내세요!</div><div class="grammar-note"><span class="label">◆ Have fun! (관용 표현)</span><br><span class="star">★</span> Have fun! = Enjoy yourself! / Have a great time!</div></div>
+
+<div class="section-title">📘 대화문 2</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">B: April is the worst month of the year.</span><div class="sent-slash">April / is the worst month / of the year. → 4월은 / 가장 나쁜 달이다 / 일 년 중에서</div><div class="sent-kr">4월은 일 년 중 최악의 달이야.</div><div class="grammar-note"><span class="label">◆ 최상급 (the + -est)</span><br><span class="arrow">▶</span> "the worst" — bad의 최상급 (불규칙)<br><span class="star">★</span> bad → worse → worst (불규칙 비교변화)</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">G: What makes you say so?</span><div class="sent-slash">What / makes you / say so? → 무엇이 / 너로 하여금 하게 하니? / 그렇게 말하도록?</div><div class="sent-kr">왜 그렇게 생각해?</div><div class="grammar-note"><span class="label">◆ 사역동사 make + O + 원형부정사</span><br><span class="star">★</span> What makes you say so? = Why do you say so? (이유 묻기)</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">B: Flowers are blooming, but I have to stay inside to study for my exams.</span><div class="sent-slash">Flowers are blooming, / but I have to stay inside / to study for my exams. → 꽃이 피고 있다, / 하지만 나는 안에 있어야 해 / 시험 공부를 하기 위해</div><div class="sent-kr">꽃은 피는데, 나는 시험 공부를 하러 안에 있어야 해.</div><div class="grammar-note"><span class="label">◆ have to (의무) / to부정사 목적 용법</span><br><span class="star">★</span> to study for exams: '시험 공부를 하기 위해' (목적)</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">G: Oh, I know what you mean.</span><div class="sent-slash">Oh, / I know / what you mean. → 오, / 나는 알아 / 네가 말하는 것을.</div><div class="sent-kr">오, 무슨 말인지 알아.</div><div class="grammar-note"><span class="label">◆ what절 (간접의문문 / 관계대명사)</span><br><span class="star">★</span> "I know what you mean." — what절이 know의 목적어 역할</div></div>
+
+<div class="section-title">📘 대화문 2-1</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">G: Dad, do you mind if I change the channel?</span><div class="sent-slash">Dad, / do you mind / if I change the channel? → 아빠, / 괜찮으세요? / 제가 채널을 바꿔도?</div><div class="sent-kr">아빠, 제가 채널 바꿔도 될까요?</div><div class="grammar-note"><span class="label">◆ Do you mind if ~? (허락 구하기)</span><br><span class="arrow">▶</span> "Do you mind if I change" — '~해도 될까요?'의 정중한 표현<br><span class="star">★</span> 대답: No, not at all.(괜찮아요) / Yes, I do.(안 돼요)</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">M: No, not at all.</span><div class="sent-slash">No, / not at all. → 아니, / 전혀 아니야.</div><div class="sent-kr">아니, 전혀 상관없어.</div><div class="grammar-note"><span class="label">◆ No, not at all. (허락 표현)</span><br><span class="star">★</span> mind는 '꺼리다'의 뜻 → No = 꺼리지 않는다 = 괜찮다</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">G: Thank you. I need to watch a program about Norway.</span><div class="sent-slash">Thank you. / I need to watch / a program / about Norway. → 감사합니다. / 나는 봐야 해요 / 프로그램을 / 노르웨이에 대한</div><div class="sent-kr">감사해요. 노르웨이에 관한 프로그램을 봐야 해요.</div><div class="grammar-note"><span class="label">◆ need to + 동사원형 (필요·의무)</span><br><span class="star">★</span> need to: ~할 필요가 있다, ~해야 한다</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">M: Norway? Why?</span><div class="sent-slash">Norway? / Why? → 노르웨이? / 왜?</div><div class="sent-kr">노르웨이? 왜?</div><div class="grammar-note"><span class="label">◆ 단어·단독 의문 (구어체)</span><br><span class="star">★</span> 놀라움 또는 이유를 물을 때 단어만으로도 의문문 성립</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">G: Well, we're learning about Norway in class.</span><div class="sent-slash">Well, / we're learning / about Norway / in class. → 음, / 우리는 배우고 있어요 / 노르웨이에 대해 / 수업에서</div><div class="sent-kr">음, 수업에서 노르웨이에 대해 배우고 있거든요.</div><div class="grammar-note"><span class="label">◆ 현재진행형 (진행 중인 상황)</span><br><span class="star">★</span> be learning: 지금 이 시기에 진행 중인 학습 상황 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">M: Oh, I see.</span><div class="sent-slash">Oh, / I see. → 오, / 알겠어.</div><div class="sent-kr">오, 그렇구나.</div><div class="grammar-note"><span class="label">◆ I see. (이해·납득)</span><br><span class="star">★</span> I see. = I understand. — 상대방 말을 이해했을 때 쓰는 표현</div></div>
+
+<div class="section-title">📘 대화문 2-2</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">M: Jane, do you mind if I open the window?</span><div class="sent-slash">Jane, / do you mind / if I open the window? → 제인, / 괜찮아요? / 제가 창문을 열어도?</div><div class="sent-kr">제인, 제가 창문을 열어도 될까요?</div><div class="grammar-note"><span class="label">◆ Do you mind if ~? (허락 구하기)</span><br><span class="star">★</span> 상대방의 의향을 정중하게 확인하는 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">W: Sorry, but I have a cold, and it's pretty windy today.</span><div class="sent-slash">Sorry, / but I have a cold, / and it's pretty windy today. → 미안해요, / 하지만 나는 감기에 걸렸어요, / 그리고 오늘 꽤 바람이 불어요.</div><div class="sent-kr">미안해요, 제가 감기에 걸렸고 오늘 바람이 꽤 많이 불거든요.</div><div class="grammar-note"><span class="label">◆ have a cold (감기에 걸리다)</span><br><span class="star">★</span> Do you mind if ~?에 거절: "Sorry, but …" 으로 이유 설명</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">M: O.K. No problem. Would you like some hot tea? It'd be good for your cold.</span><div class="sent-slash">O.K. No problem. / Would you like / some hot tea? / It'd be good / for your cold. → 알겠어요. 괜찮아요. / 원하세요? / 따뜻한 차를? / 그게 좋을 것 같아요 / 감기에.</div><div class="sent-kr">알겠어요. 괜찮아요. 따뜻한 차 드실래요? 감기에 좋을 것 같아요.</div><div class="grammar-note"><span class="label">◆ Would you like ~? (정중한 제안)</span><br><span class="arrow">▶</span> "Would you like some hot tea?" — 상대에게 정중히 권유<br><span class="star">★</span> be good for: ~에 좋다 / It'd = It would</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">W: That would be great. Thanks.</span><div class="sent-slash">That would be great. / Thanks. → 그러면 정말 좋겠어요. / 고마워요.</div><div class="sent-kr">그러면 정말 좋겠어요. 감사해요.</div><div class="grammar-note"><span class="label">◆ That would be great. (제안 수락)</span><br><span class="star">★</span> 상대의 제안을 기꺼이 받아들일 때 쓰는 자연스러운 표현</div></div>
+
+<div class="section-title">📘 대화문 3</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Jaden: Hi, Yuri. What're you doing?</span><div class="sent-slash">Hi, Yuri. / What're you doing? → 안녕, 유리. / 뭐 하고 있어?</div><div class="sent-kr">안녕, 유리. 뭐 해?</div><div class="grammar-note"><span class="label">◆ 현재진행형 (진행)</span><br><span class="star">★</span> What are you doing? — 지금 하고 있는 행동을 묻는 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">Yuri: Hi, Jaden. I'm reading a book on Norse myths. I'm really into them these days.</span><div class="sent-slash">Hi, Jaden. / I'm reading / a book on Norse myths. / I'm really into them / these days. → 안녕, 제이든. / 나는 읽고 있어 / 북유럽 신화에 관한 책을. / 나는 정말 빠져있어 / 요즘</div><div class="sent-kr">안녕, 제이든. 북유럽 신화에 관한 책을 읽고 있어. 요즘 정말 빠져 있어.</div><div class="grammar-note"><span class="label">◆ be into (열중·관심)</span><br><span class="star">★</span> be really into: ~에 완전히 빠져 있다 / these days: 요즘</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">Jaden: What makes you like them so much?</span><div class="sent-slash">What / makes you / like them so much? → 무엇이 / 너로 하여금 하게 해? / 그것들을 그렇게 좋아하도록?</div><div class="sent-kr">왜 그렇게 좋아하는 거야?</div><div class="grammar-note"><span class="label">◆ 사역동사 make + O + 원형부정사</span><br><span class="star">★</span> What makes you like ~? = Why do you like ~? (이유 표현)</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">Yuri: The stories are very interesting, and there are lots of movies about Norse myths.</span><div class="sent-slash">The stories are very interesting, / and there are lots of movies / about Norse myths. → 이야기들이 매우 흥미롭고, / 그리고 많은 영화들이 있어 / 북유럽 신화에 관한</div><div class="sent-kr">이야기들이 매우 흥미롭고, 북유럽 신화에 관한 영화도 많아.</div><div class="grammar-note"><span class="label">◆ There are + 복수명사 (존재 표현)</span><br><span class="star">★</span> lots of = a lot of: 많은</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">Jaden: Are they any good?</span><div class="sent-slash">Are they / any good? → 그것들은 / 괜찮아?</div><div class="sent-kr">그것들 볼 만해?</div><div class="grammar-note"><span class="label">◆ any good (구어체 의문)</span><br><span class="star">★</span> "Are they any good?" = '그것들 좋아? / 볼 만해?' — 가치·품질 묻기</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">Yuri: Yes. There's actually a new movie about Thor, a famous god in Norse myths.</span><div class="sent-slash">Yes. / There's actually a new movie / about Thor, / a famous god / in Norse myths. → 응. / 실제로 새 영화가 있어 / 토르에 관한, / 유명한 신인 / 북유럽 신화에서</div><div class="sent-kr">응. 실제로 북유럽 신화에 나오는 유명한 신 토르에 관한 새 영화가 있어.</div><div class="grammar-note"><span class="label">◆ 동격 (Appositive)</span><br><span class="arrow">▶</span> "Thor, a famous god in Norse myths" — 콤마로 연결된 동격 명사구<br><span class="star">★</span> 동격: 앞 명사를 추가 설명하는 명사(구)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">Jaden: Oh, I know him. He's my favorite online game character.</span><div class="sent-slash">Oh, / I know him. / He's my favorite / online game character. → 오, / 나는 그를 알아. / 그는 내가 가장 좋아하는 / 온라인 게임 캐릭터야.</div><div class="sent-kr">오, 나 알아. 내가 제일 좋아하는 온라인 게임 캐릭터야.</div><div class="grammar-note"><span class="label">◆ favorite (가장 좋아하는)</span><br><span class="star">★</span> favorite: 형용사로 '가장 좋아하는'; 비교급 없이 최상의 선호 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">Yuri: In that case, we should go see the movie together.</span><div class="sent-slash">In that case, / we should go see / the movie / together. → 그런 경우라면, / 우리는 가서 봐야 해 / 그 영화를 / 같이.</div><div class="sent-kr">그렇다면, 우리 같이 그 영화 보러 가야겠다.</div><div class="grammar-note"><span class="label">◆ go + 동사원형 (go see = go to see)</span><br><span class="star">★</span> go see: 구어체에서 to 생략 가능 / In that case: 그런 경우라면</div></div>
+
+<div class="sent-block"><span class="sent-num">⑨</span><span class="sent-en">Jaden: Do you mind if I borrow your book when you're finished?</span><div class="sent-slash">Do you mind / if I borrow your book / when you're finished? → 괜찮아? / 내가 네 책을 빌려도 / 네가 다 읽으면?</div><div class="sent-kr">다 읽으면 네 책 빌려도 될까?</div><div class="grammar-note"><span class="label">◆ Do you mind if ~? (허락 구하기)</span><br><span class="star">★</span> when you're finished = when you have finished (완료의 의미)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑩</span><span class="sent-en">I want to read it before we see the movie.</span><div class="sent-slash">I want to read it / before we see the movie. → 나는 읽고 싶어 그것을 / 우리가 영화를 보기 전에.</div><div class="sent-kr">영화 보기 전에 읽고 싶어.</div><div class="grammar-note"><span class="label">◆ before + 절 (시간 접속사)</span><br><span class="star">★</span> before we see: '우리가 ~을 보기 전에'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑪</span><span class="sent-en">Yuri: No, not at all. I'm sure you'll like this book, too.</span><div class="sent-slash">No, not at all. / I'm sure / you'll like this book, too. → 아니, 전혀. / 나는 확신해 / 너도 이 책을 좋아할 거라고.</div><div class="sent-kr">아니, 전혀. 너도 이 책을 좋아할 거라고 확신해.</div><div class="grammar-note"><span class="label">◆ be sure (that) (확신)</span><br><span class="star">★</span> I'm sure (that) + S + V: '~을 확신한다'</div></div>
+
+<div class="section-title">📗 본문 1 — Treasures for Three Gods (도입)</div>
+<div style="margin-bottom:14px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:14px 18px;">
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;">Important Norse Gods (주요 북유럽 신들)</div>
+  <ul class="bullet-intro">
+    <li>Odin, who is the highest god, gave up his eye for wisdom.<span class="kr">오딘은 최고의 신으로, 지혜를 얻기 위해 눈 하나를 포기했다.</span></li>
+    <li>Thor is Odin's son and the strongest god of all.<span class="kr">토르는 오딘의 아들이며 모든 신 중에서 가장 강한 신이다.</span></li>
+    <li>Frey, who is the god of the harvest, controls the weather.<span class="kr">프레이는 수확의 신으로, 날씨를 지배한다.</span></li>
+    <li>Loki is a god who plays tricks on others.<span class="kr">로키는 다른 이들에게 장난을 치는 신이다.</span></li>
+  </ul>
+</div>
+
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Thor woke and knew immediately something was wrong.</span><div class="sent-slash">Thor woke / and knew immediately / something was wrong. → 토르는 깼다 / 그리고 즉시 알았다 / 뭔가 잘못되었다는 것을</div><div class="sent-kr">토르는 잠에서 깨어 뭔가 잘못되었다는 것을 즉시 알아챘다.</div><div class="grammar-note"><span class="label">◆ knew + that절 (목적어절)</span><br><span class="star">★</span> knew (that) something was wrong — that 생략된 목적어절</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">His wife's beautiful golden hair was gone.</span><div class="sent-slash">His wife's / beautiful golden hair / was gone. → 그의 아내의 / 아름다운 황금빛 머리카락이 / 사라졌다.</div><div class="sent-kr">아내의 아름다운 황금 머리카락이 사라져 있었다.</div><div class="grammar-note"><span class="label">◆ be gone (사라지다, 없어지다)</span><br><span class="star">★</span> be gone: 완료 상태를 나타내는 표현 (= have disappeared)</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">He knew only Loki could do such a terrible thing.</span><div class="sent-slash">He knew / only Loki / could do / such a terrible thing. → 그는 알았다 / 오직 로키만이 / 할 수 있다는 것을 / 그런 끔찍한 일을</div><div class="sent-kr">그런 끔찍한 일은 로키만이 할 수 있다는 것을 알았다.</div><div class="grammar-note"><span class="label">◆ knew + that절 (목적어절, that 생략)</span><br><span class="star">★</span> such a + 형용사 + 명사: '그런 ~한 …'의 강조 표현</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">Thor soon found Loki, who was drinking at home.</span><div class="sent-slash">Thor soon found / Loki, / who was drinking / at home. → 토르는 곧 찾았다 / 로키를, / 집에서 술을 마시고 있던</div><div class="sent-kr">토르는 곧 집에서 술을 마시고 있는 로키를 찾아냈다.</div><div class="grammar-note"><span class="label">◆ 계속적 용법 관계대명사 who</span><br><span class="arrow">▶</span> "Loki, who was drinking" — 콤마 + who: 앞 명사 추가 설명<br><span class="star">★</span> 계속적 용법: 선행사에 대한 추가 정보 제공; 생략 불가</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">"You'd better undo what you did, or you'll be sorry," Thor said angrily to Loki.</span><div class="sent-slash">"You'd better undo / what you did, / or you'll be sorry," / Thor said angrily. → "너는 되돌리는 게 낫겠어 / 네가 한 것을, / 아니면 후회할 거야," / 토르가 화나서 말했다.</div><div class="sent-kr">"네가 한 짓을 되돌려 놓는 것이 낫겠어, 안 그러면 후회할 거야." 토르가 화를 내며 로키에게 말했다.</div><div class="grammar-note"><span class="label">◆ had better + 동사원형 (강한 충고)</span><br><span class="arrow">▶</span> "You'd better undo" — had better: ~하는 게 낫다 (경고 포함)<br><span class="star">★</span> or: '아니면' — 명령문 / had better + or: 경고의 뉘앙스</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">Loki was scared.</span><div class="sent-slash">Loki / was scared. → 로키는 / 두려웠다.</div><div class="sent-kr">로키는 겁이 났다.</div><div class="grammar-note"><span class="label">◆ be scared (두렵다)</span><br><span class="star">★</span> be scared = be afraid / be frightened</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">He promised that he would get golden hair for Thor's wife.</span><div class="sent-slash">He promised / that he would get / golden hair / for Thor's wife. → 그는 약속했다 / 자신이 가져다 줄 것이라고 / 황금 머리카락을 / 토르의 아내에게</div><div class="sent-kr">그는 토르의 아내에게 황금 머리카락을 가져다주겠다고 약속했다.</div><div class="grammar-note"><span class="label">◆ promise + that절 (간접화법)</span><br><span class="star">★</span> 시제 일치: promised(과거) → would(과거형 조동사)</div></div>
+
+<div class="section-title">📗 본문 2 — Treasures for Three Gods</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Loki knew only the sons of Ivaldi could make fine golden hair.</span><div class="sent-slash">Loki knew / only the sons of Ivaldi / could make / fine golden hair. → 로키는 알았다 / 오직 이발디의 아들들만이 / 만들 수 있다는 것을 / 정교한 황금 머리카락을</div><div class="sent-kr">로키는 이발디의 아들들만이 정교한 황금 머리카락을 만들 수 있다는 것을 알았다.</div><div class="grammar-note"><span class="label">◆ knew + that절 (목적어절, that 생략)</span><br><span class="star">★</span> fine: 정교한, 훌륭한 (여기서는 '훌륭한'의 의미)</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">He went to them and said, "I heard Brokk and his brother are the finest smiths. Is that true?"</span><div class="sent-slash">He went to them / and said, / "I heard / Brokk and his brother / are the finest smiths. / Is that true?" → 그는 그들에게 갔다 / 그리고 말했다, / "나는 들었어요 / 브로크와 그의 형제가 / 최고의 대장장이라고. / 그게 사실인가요?"</div><div class="sent-kr">그는 그들에게 가서 말했다. "브로크와 그의 형제가 최고의 대장장이라고 들었는데, 사실인가요?"</div><div class="grammar-note"><span class="label">◆ I heard + that절 (간접화법)</span><br><span class="arrow">▶</span> "I heard (that) Brokk … are the finest smiths"<br><span class="star">★</span> finest: fine의 최상급 / smith: 대장장이</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">"No, it is we who are the finest smiths," the sons of Ivaldi replied.</span><div class="sent-slash">"No, / it is we / who are the finest smiths," / the sons of Ivaldi replied. → "아니요, / 우리가 바로 / 최고의 대장장이입니다," / 이발디의 아들들이 대답했다.</div><div class="sent-kr">"아니요, 최고의 대장장이는 바로 우리입니다." 이발디의 아들들이 대답했다.</div><div class="grammar-note"><span class="label">◆ It is ~ who … (강조 구문)</span><br><span class="arrow">▶</span> "it is we who are the finest smiths" — 주어 we를 강조<br><span class="star">★</span> It is/was + 강조 대상 + that/who + 나머지</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">"They're making three treasures for Odin, Thor, and Frey," said Loki. "Do you think you can make treasures better than theirs?"</span><div class="sent-slash">"They're making / three treasures / for Odin, Thor, and Frey," / said Loki. / "Do you think / you can make treasures / better than theirs?" → "그들은 만들고 있어요 / 세 가지 보물을 / 오딘, 토르, 프레이를 위한," / 로키가 말했다. / "당신들은 생각하나요? / 당신들이 보물을 만들 수 있다고 / 그것들보다 더 훌륭한?"</div><div class="sent-kr">"그들이 오딘, 토르, 프레이를 위한 세 가지 보물을 만들고 있어요." 로키가 말했다. "당신들이 그것보다 더 훌륭한 보물을 만들 수 있다고 생각해요?"</div><div class="grammar-note"><span class="label">◆ 비교급 better than (more 불규칙)</span><br><span class="star">★</span> better than theirs: 'their 보물보다 더 좋은'; good → better → best</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">"Of course we can," they answered.</span><div class="sent-slash">"Of course / we can," / they answered. → "물론 / 우리는 할 수 있죠," / 그들이 대답했다.</div><div class="sent-kr">"물론이죠." 그들이 대답했다.</div><div class="grammar-note"><span class="label">◆ Of course (당연히, 물론)</span><br><span class="star">★</span> can 뒤에 동사 생략 (앞 문장과 같은 동사 make 생략)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">"O.K., then you should also make three treasures for them," said Loki. "The gods will decide on the best treasure."</span><div class="sent-slash">"O.K., / then you should also make / three treasures for them," / said Loki. / "The gods will decide / on the best treasure." → "알겠어요, / 그럼 당신들도 만들어야 해요 / 세 가지 보물을 그들을 위한," / 로키가 말했다. / "신들이 결정할 거예요 / 최고의 보물을."</div><div class="sent-kr">"그렇다면 당신들도 그들을 위한 세 가지 보물을 만들어야 해요." 로키가 말했다. "신들이 최고의 보물을 결정할 거예요."</div><div class="grammar-note"><span class="label">◆ decide on (결정하다)</span><br><span class="star">★</span> decide on: ~을 결정하다 / should: 의무·충고의 조동사</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">Loki also told them that one of the treasures had to be golden hair.</span><div class="sent-slash">Loki also told them / that one of the treasures / had to be golden hair. → 로키는 또한 그들에게 말했다 / 보물 중 하나가 / 황금 머리카락이어야 한다고</div><div class="sent-kr">로키는 또한 보물 중 하나가 황금 머리카락이어야 한다고 그들에게 말했다.</div><div class="grammar-note"><span class="label">◆ tell + 목적어 + that절</span><br><span class="star">★</span> had to: have to의 과거형 (시제 일치)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">They went to work immediately.</span><div class="sent-slash">They / went to work / immediately. → 그들은 / 일을 시작했다 / 즉시.</div><div class="sent-kr">그들은 즉시 작업을 시작했다.</div><div class="grammar-note"><span class="label">◆ go to work (일하러 가다/일을 시작하다)</span><br><span class="star">★</span> immediately: 즉시, 바로 (= at once, right away)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑨</span><span class="sent-en">Loki then went to see Brokk and his brother.</span><div class="sent-slash">Loki then / went to see / Brokk and his brother. → 로키는 그러고 나서 / 만나러 갔다 / 브로크와 그의 형제를.</div><div class="sent-kr">로키는 그러고 나서 브로크와 그의 형제를 만나러 갔다.</div><div class="grammar-note"><span class="label">◆ go to see (만나러 가다)</span><br><span class="star">★</span> go to + 동사원형: '~하러 가다' (목적)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑩</span><span class="sent-en">"Ivaldi's sons are making three treasures for Odin, Thor, and Frey," said Loki. "I bet that you can never make treasures as fine as theirs."</span><div class="sent-slash">"Ivaldi's sons / are making three treasures / for Odin, Thor, and Frey," / said Loki. / "I bet / that you can never make treasures / as fine as theirs." → "이발디의 아들들이 / 세 가지 보물을 만들고 있어요 / 오딘, 토르, 프레이를 위한," / 로키가 말했다. / "나는 장담해요 / 당신들은 절대 보물을 만들지 못할 거라고 / 그들 것만큼 훌륭한."</div><div class="sent-kr">"이발디의 아들들이 오딘, 토르, 프레이를 위한 세 가지 보물을 만들고 있어요." 로키가 말했다. "당신들은 절대 그들 것만큼 훌륭한 보물을 만들지 못할 거라고 장담해요."</div><div class="grammar-note"><span class="label">◆ as ~ as (원급 비교)</span><br><span class="arrow">▶</span> "as fine as theirs" — '그들 것만큼 훌륭한'<br><span class="star">★</span> I bet (that): '~라고 장담하다, ~임에 틀림없다'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑪</span><span class="sent-en">Brokk became angry and accepted the challenge.</span><div class="sent-slash">Brokk / became angry / and accepted the challenge. → 브로크는 / 화가 났다 / 그리고 도전을 받아들였다.</div><div class="sent-kr">브로크는 화가 나서 도전을 받아들였다.</div><div class="grammar-note"><span class="label">◆ become + 형용사 (2형식)</span><br><span class="star">★</span> accept the challenge: 도전을 받아들이다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑫</span><span class="sent-en">He and his brother produced three treasures of their own.</span><div class="sent-slash">He and his brother / produced / three treasures / of their own. → 그와 그의 형제는 / 만들었다 / 세 가지 보물을 / 그들 자신의.</div><div class="sent-kr">그와 그의 형제는 자신들만의 세 가지 보물을 만들었다.</div><div class="grammar-note"><span class="label">◆ of one's own (자신만의)</span><br><span class="star">★</span> of their own: 그들 자신만의 / produce: 만들어내다, 생산하다</div></div>
+
+<div class="section-title">📗 본문 3 — Treasures for Three Gods</div>
+<div class="sent-block"><span class="sent-num">①</span><span class="sent-en">Loki went to see the three gods with all the treasures.</span><div class="sent-slash">Loki / went to see / the three gods / with all the treasures. → 로키는 / 만나러 갔다 / 세 신들을 / 모든 보물을 가지고</div><div class="sent-kr">로키는 모든 보물을 가지고 세 신들을 만나러 갔다.</div><div class="grammar-note"><span class="label">◆ with (동반·소지의 전치사)</span><br><span class="star">★</span> with all the treasures: '모든 보물을 가지고'</div></div>
+
+<div class="sent-block"><span class="sent-num">②</span><span class="sent-en">Brokk came along.</span><div class="sent-slash">Brokk / came along. → 브로크도 / 함께 왔다.</div><div class="sent-kr">브로크도 함께 왔다.</div><div class="grammar-note"><span class="label">◆ come along (함께 오다)</span><br><span class="star">★</span> come along = come with someone: 함께 따라오다</div></div>
+
+<div class="sent-block"><span class="sent-num">③</span><span class="sent-en">Loki showed them the treasures from Ivaldi's sons.</span><div class="sent-slash">Loki showed / them / the treasures / from Ivaldi's sons. → 로키는 보여줬다 / 그들에게 / 보물들을 / 이발디의 아들들로부터 온</div><div class="sent-kr">로키는 이발디의 아들들이 만든 보물들을 그들에게 보여줬다.</div><div class="grammar-note"><span class="label">◆ show + 간접목적어 + 직접목적어 (4형식)</span><br><span class="star">★</span> show A B = show B to A (4형식 ↔ 3형식 전환 가능)</div></div>
+
+<div class="sent-block"><span class="sent-num">④</span><span class="sent-en">The first treasure was for Odin, who had only one eye.</span><div class="sent-slash">The first treasure / was for Odin, / who had only one eye. → 첫 번째 보물은 / 오딘을 위한 것이었다, / 눈이 하나밖에 없는</div><div class="sent-kr">첫 번째 보물은 눈이 하나밖에 없는 오딘을 위한 것이었다.</div><div class="grammar-note"><span class="label">◆ 계속적 용법 관계대명사 who</span><br><span class="star">★</span> "Odin, who had only one eye" — 오딘에 대한 추가 정보 제공</div></div>
+
+<div class="sent-block"><span class="sent-num">⑤</span><span class="sent-en">It was a spear that never missed its target.</span><div class="sent-slash">It was / a spear / that never missed / its target. → 그것은 / 창이었다 / 절대 빗나가지 않는 / 목표물을</div><div class="sent-kr">그것은 목표물을 절대 빗나가지 않는 창이었다.</div><div class="grammar-note"><span class="label">◆ 주격 관계대명사 that</span><br><span class="star">★</span> "a spear that never missed" — that이 spear를 수식</div></div>
+
+<div class="sent-block"><span class="sent-num">⑥</span><span class="sent-en">The second treasure was a big ship that could turn into a piece of cloth.</span><div class="sent-slash">The second treasure / was a big ship / that could turn into / a piece of cloth. → 두 번째 보물은 / 큰 배였다 / 변할 수 있는 / 천 조각으로</div><div class="sent-kr">두 번째 보물은 천 조각으로 변할 수 있는 큰 배였다.</div><div class="grammar-note"><span class="label">◆ turn into (변하다)</span><br><span class="star">★</span> turn into: ~으로 변하다 / a piece of cloth: 천 한 조각</div></div>
+
+<div class="sent-block"><span class="sent-num">⑦</span><span class="sent-en">It was for Frey.</span><div class="sent-slash">It was / for Frey. → 그것은 / 프레이를 위한 것이었다.</div><div class="sent-kr">그것은 프레이를 위한 것이었다.</div><div class="grammar-note"><span class="label">◆ for (수혜자의 전치사)</span><br><span class="star">★</span> be for: ~을 위한 것이다</div></div>
+
+<div class="sent-block"><span class="sent-num">⑧</span><span class="sent-en">The third treasure was for Thor.</span><div class="sent-slash">The third treasure / was for Thor. → 세 번째 보물은 / 토르를 위한 것이었다.</div><div class="sent-kr">세 번째 보물은 토르를 위한 것이었다.</div><div class="grammar-note"><span class="label">◆ 서수 (ordinal number)</span><br><span class="star">★</span> first / second / third: 서수 — '첫째·둘째·셋째'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑨</span><span class="sent-en">Loki showed Thor the flowing golden hair for his wife.</span><div class="sent-slash">Loki showed / Thor / the flowing golden hair / for his wife. → 로키는 보여줬다 / 토르에게 / 흘러내리는 황금 머리카락을 / 그의 아내를 위한</div><div class="sent-kr">로키는 토르에게 그의 아내를 위한 흘러내리는 황금 머리카락을 보여줬다.</div><div class="grammar-note"><span class="label">◆ 4형식 (show + I.O. + D.O.)</span><br><span class="star">★</span> flowing: 흘러내리는 (현재분사, 형용사 역할)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑩</span><span class="sent-en">Thor put the hair on his wife's head, and it took root and became real hair.</span><div class="sent-slash">Thor put the hair / on his wife's head, / and it took root / and became real hair. → 토르는 머리카락을 올렸다 / 아내의 머리 위에, / 그리고 그것은 뿌리를 내렸다 / 그리고 진짜 머리카락이 되었다.</div><div class="sent-kr">토르는 머리카락을 아내의 머리에 올렸고, 그것은 뿌리를 내려 진짜 머리카락이 되었다.</div><div class="grammar-note"><span class="label">◆ take root (뿌리내리다)</span><br><span class="star">★</span> take root: 뿌리를 내리다 (관용 표현)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑪</span><span class="sent-en">It was now Brokk's turn to show the gods his gifts.</span><div class="sent-slash">It was now / Brokk's turn / to show the gods his gifts. → 이제 / 브로크의 차례였다 / 신들에게 선물을 보여줄</div><div class="sent-kr">이제 브로크가 신들에게 자신의 선물을 보여줄 차례였다.</div><div class="grammar-note"><span class="label">◆ It is one's turn to-V</span><br><span class="star">★</span> It is one's turn to + 동사원형: '~의 차례이다'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑫</span><span class="sent-en">He gave Odin a gold arm ring that produced eight more gold rings every ninth night.</span><div class="sent-slash">He gave / Odin / a gold arm ring / that produced eight more gold rings / every ninth night. → 그는 주었다 / 오딘에게 / 황금 팔찌를 / 8개의 황금 반지를 더 만들어내는 / 9일 밤마다</div><div class="sent-kr">그는 9일 밤마다 8개의 황금 반지를 더 만들어내는 황금 팔찌를 오딘에게 주었다.</div><div class="grammar-note"><span class="label">◆ 주격 관계대명사 that</span><br><span class="star">★</span> "a ring that produced" — that이 ring을 수식</div></div>
+
+<div class="sent-block"><span class="sent-num">⑬</span><span class="sent-en">Brokk then gave Frey a pig.</span><div class="sent-slash">Brokk then / gave Frey / a pig. → 브로크는 그러고 나서 / 프레이에게 주었다 / 돼지를.</div><div class="sent-kr">브로크는 그러고 나서 프레이에게 돼지를 주었다.</div><div class="grammar-note"><span class="label">◆ 4형식 (give + I.O. + D.O.)</span><br><span class="star">★</span> give A B = give B to A</div></div>
+
+<div class="sent-block"><span class="sent-num">⑭</span><span class="sent-en">It could pull his carriage faster than any horse.</span><div class="sent-slash">It could pull / his carriage / faster than any horse. → 그것은 끌 수 있었다 / 그의 마차를 / 어떤 말보다도 더 빠르게</div><div class="sent-kr">그것은 어떤 말보다도 빠르게 그의 마차를 끌 수 있었다.</div><div class="grammar-note"><span class="label">◆ 비교급 + than any + 단수명사 (최상급 표현)</span><br><span class="star">★</span> faster than any horse = the fastest of all horses</div></div>
+
+<div class="sent-block"><span class="sent-num">⑮</span><span class="sent-en">"My third treasure is for you, Thor," said Brokk. "This is the hammer Mjolnir, which you'll love."</span><div class="sent-slash">"My third treasure / is for you, Thor," / said Brokk. / "This is the hammer Mjolnir, / which you'll love." → "나의 세 번째 보물은 / 당신을 위한 것입니다, 토르," / 브로크가 말했다. / "이것이 망치 묠니르입니다, / 당신이 좋아할"</div><div class="sent-kr">"나의 세 번째 보물은 당신을 위한 것입니다, 토르." 브로크가 말했다. "이것이 당신이 좋아할 망치 묠니르입니다."</div><div class="grammar-note"><span class="label">◆ 계속적 용법 관계대명사 which</span><br><span class="arrow">▶</span> "Mjolnir, which you'll love" — 앞 명사(Mjolnir)에 추가 정보<br><span class="star">★</span> 사물 선행사의 계속적 용법: which 사용 (that 불가)</div></div>
+
+<div class="sent-block"><span class="sent-num">⑯</span><span class="sent-en">"If you throw it, it'll always come back to you."</span><div class="sent-slash">"If you throw it, / it'll always come back / to you." → "만약 당신이 그것을 던지면, / 그것은 항상 돌아올 것입니다 / 당신에게."</div><div class="sent-kr">"당신이 그것을 던지면, 항상 당신에게 돌아올 거예요."</div><div class="grammar-note"><span class="label">◆ 조건 if절 (현재→미래)</span><br><span class="star">★</span> If + 현재시제, will + 동사원형: 실현 가능한 조건</div></div>
+
+<div class="sent-block"><span class="sent-num">⑰</span><span class="sent-en">"Moreover, nothing can ever break it."</span><div class="sent-slash">"Moreover, / nothing can ever / break it." → "게다가, / 아무것도 절대 할 수 없어요 / 그것을 부수는 것을."</div><div class="sent-kr">"게다가, 그것은 절대 부서지지 않아요."</div><div class="grammar-note"><span class="label">◆ Moreover (첨가 접속부사)</span><br><span class="star">★</span> moreover: 게다가, 더욱이 / nothing + can: '아무것도 ~할 수 없다'</div></div>
+
+<div class="sent-block"><span class="sent-num">⑱</span><span class="sent-en">It was an easy decision to choose the greatest treasure.</span><div class="sent-slash">It was / an easy decision / to choose the greatest treasure. → 그것은 / 쉬운 결정이었다 / 최고의 보물을 선택하는 것은</div><div class="sent-kr">최고의 보물을 선택하는 것은 쉬운 결정이었다.</div><div class="grammar-note"><span class="label">◆ It ~ to-V (가주어·진주어)</span><br><span class="star">★</span> It = 가주어 / to choose the greatest treasure = 진주어</div></div>
+
+<div class="sent-block"><span class="sent-num">⑲</span><span class="sent-en">It was Mjolnir that the three gods liked most.</span><div class="sent-slash">It was Mjolnir / that the three gods liked most. → 묠니르였다 / 세 신들이 가장 좋아한 것은</div><div class="sent-kr">세 신들이 가장 좋아한 것은 묠니르였다.</div><div class="grammar-note"><span class="label">◆ It is ~ that … (강조 구문)</span><br><span class="arrow">▶</span> "It was Mjolnir that …" — 목적어 Mjolnir를 강조<br><span class="star">★</span> 강조 구문: It is/was + 강조 대상 + that + 나머지</div></div>
+
+<div class="sent-block"><span class="sent-num">⑳</span><span class="sent-en">They thought the hammer would protect the gods from their enemies.</span><div class="sent-slash">They thought / the hammer would protect / the gods / from their enemies. → 그들은 생각했다 / 망치가 신들을 보호할 것이라고 / 그들의 적들로부터</div><div class="sent-kr">그들은 망치가 적들로부터 신들을 보호해 줄 것이라고 생각했다.</div><div class="grammar-note"><span class="label">◆ protect A from B</span><br><span class="star">★</span> protect A from B: B로부터 A를 보호하다</div></div>
+
+<div class="sent-block"><span class="sent-num">㉑</span><span class="sent-en">"Brokk and his brother," said Odin, "are the better smiths."</span><div class="sent-slash">"Brokk and his brother," / said Odin, / "are the better smiths." → "브로크와 그의 형제가," / 오딘이 말했다, / "더 훌륭한 대장장이이다."</div><div class="sent-kr">"브로크와 그의 형제가 더 훌륭한 대장장이이다." 오딘이 말했다.</div><div class="grammar-note"><span class="label">◆ 비교급 better (우월 비교)</span><br><span class="star">★</span> the better: 둘 중 더 나은 쪽 (정관사 + 비교급)</div></div>
+
+<div class="sent-block"><span class="sent-num">㉒</span><span class="sent-en">Brokk proved that Loki was wrong, and the three gods now had precious treasures.</span><div class="sent-slash">Brokk proved / that Loki was wrong, / and the three gods / now had / precious treasures. → 브로크는 증명했다 / 로키가 틀렸다는 것을, / 그리고 세 신들은 / 이제 갖게 되었다 / 소중한 보물들을.</div><div class="sent-kr">브로크는 로키가 틀렸다는 것을 증명했고, 세 신들은 이제 소중한 보물들을 갖게 되었다.</div><div class="grammar-note"><span class="label">◆ prove + that절 (증명하다)</span><br><span class="star">★</span> precious: 소중한, 귀중한 / prove: 증명하다</div></div>
+
+</div><!-- end 본문분석 tab -->
+
+<!-- ② 핵심단어·표현 -->
+<div class="tab-content">
+<div class="section-title">📌 핵심 어휘</div>
+<div class="vocab-grid">
+  <div class="vocab-card"><span class="vocab-word">myth</span><span class="vocab-pos">n</span><div class="vocab-meaning">신화</div><div class="vocab-ex">Norse myths are full of interesting stories.</div></div>
+  <div class="vocab-card"><span class="vocab-word">smith</span><span class="vocab-pos">n</span><div class="vocab-meaning">대장장이</div><div class="vocab-ex">The smith made a beautiful golden ring.</div></div>
+  <div class="vocab-card"><span class="vocab-word">treasure</span><span class="vocab-pos">n</span><div class="vocab-meaning">보물</div><div class="vocab-ex">They found a treasure buried underground.</div></div>
+  <div class="vocab-card"><span class="vocab-word">spear</span><span class="vocab-pos">n</span><div class="vocab-meaning">창, 투창</div><div class="vocab-ex">The spear never missed its target.</div></div>
+  <div class="vocab-card"><span class="vocab-word">challenge</span><span class="vocab-pos">n/v</span><div class="vocab-meaning">도전(하다)</div><div class="vocab-ex">He accepted the challenge bravely.</div></div>
+  <div class="vocab-card"><span class="vocab-word">produce</span><span class="vocab-pos">v</span><div class="vocab-meaning">만들어내다, 생산하다</div><div class="vocab-ex">The ring produced eight more rings.</div></div>
+  <div class="vocab-card"><span class="vocab-word">precious</span><span class="vocab-pos">adj</span><div class="vocab-meaning">소중한, 귀중한</div><div class="vocab-ex">The necklace was precious to her.</div></div>
+  <div class="vocab-card"><span class="vocab-word">wisdom</span><span class="vocab-pos">n</span><div class="vocab-meaning">지혜</div><div class="vocab-ex">Odin gave up his eye for wisdom.</div></div>
+  <div class="vocab-card"><span class="vocab-word">harvest</span><span class="vocab-pos">n</span><div class="vocab-meaning">수확</div><div class="vocab-ex">Frey is the god of the harvest.</div></div>
+  <div class="vocab-card"><span class="vocab-word">enemy</span><span class="vocab-pos">n</span><div class="vocab-meaning">적, 원수</div><div class="vocab-ex">The hammer protected the gods from their enemies.</div></div>
+  <div class="vocab-card"><span class="vocab-word">immediately</span><span class="vocab-pos">adv</span><div class="vocab-meaning">즉시, 바로</div><div class="vocab-ex">They went to work immediately.</div></div>
+  <div class="vocab-card"><span class="vocab-word">prove</span><span class="vocab-pos">v</span><div class="vocab-meaning">증명하다</div><div class="vocab-ex">Brokk proved that Loki was wrong.</div></div>
+</div>
+<div class="section-title">📌 주요 표현</div>
+<div class="expr-card"><span class="expr-phrase">Do you mind if ~?</span><div class="expr-meaning">~해도 될까요? (허락 구하기)</div><div class="expr-ex">Do you mind if I open the window? — No, not at all.</div></div>
+<div class="expr-card"><span class="expr-phrase">be into</span><div class="expr-meaning">~에 빠져 있다, 관심이 많다</div><div class="expr-ex">I'm really into Korean dramas these days.</div></div>
+<div class="expr-card"><span class="expr-phrase">had better + 동사원형</span><div class="expr-meaning">~하는 게 낫다 (경고 포함)</div><div class="expr-ex">You'd better finish your homework now.</div></div>
+<div class="expr-card"><span class="expr-phrase">protect A from B</span><div class="expr-meaning">B로부터 A를 보호하다</div><div class="expr-ex">The hammer protected the gods from their enemies.</div></div>
+<div class="expr-card"><span class="expr-phrase">as ~ as</span><div class="expr-meaning">~만큼 …한 (원급 비교)</div><div class="expr-ex">No one can make treasures as fine as theirs.</div></div>
+<div class="expr-card"><span class="expr-phrase">It is ~ that … (강조 구문)</span><div class="expr-meaning">~한 것은 바로 …이다</div><div class="expr-ex">It was Mjolnir that the three gods liked most.</div></div>
+</div><!-- end tab 1 -->
+
+<!-- ③ 주요문법 -->
+<div class="tab-content">
+<div class="grammar-box">
+  <div class="grammar-title">① 사역동사 make + 목적어 + 동사원형</div>
+  <div class="grammar-desc">사역동사 <b>make</b>는 5형식 문장에서 목적격 보어로 <b>동사원형(원형부정사)</b>을 취합니다.<br>'(목적어)로 하여금 ~하게 하다/만들다'의 의미입니다.</div>
+  <div class="grammar-ex">What <u>made</u> you <u>come</u> here?</div>
+  <div class="grammar-ex-kr">무엇이 당신을 여기에 오게 했나요?</div>
+  <div class="grammar-ex">What <u>makes</u> you <u>like</u> them so much?</div>
+  <div class="grammar-ex-kr">왜 그렇게 좋아하는 거야?</div>
+  <div class="grammar-ex">The news <u>made</u> me <u>feel</u> sad.</div>
+  <div class="grammar-ex-kr">그 소식은 나를 슬프게 만들었다.</div>
+</div>
+<div class="grammar-box">
+  <div class="grammar-title">② Do you mind if ~? (허락 구하기)</div>
+  <div class="grammar-desc"><b>Do you mind if I + 동사원형?</b> = '~해도 될까요?'<br>mind는 '꺼리다'의 의미 → <b>No, not at all.</b> (전혀 꺼리지 않아 = 괜찮아) / <b>Yes, I do.</b> (꺼려 = 안 돼)</div>
+  <div class="grammar-ex">Do you mind if I <u>change</u> the channel?</div>
+  <div class="grammar-ex-kr">채널을 바꿔도 될까요? → No, not at all. (괜찮아요)</div>
+  <div class="grammar-ex">Do you mind if I <u>borrow</u> your book?</div>
+  <div class="grammar-ex-kr">책을 빌려도 될까요?</div>
+</div>
+<div class="grammar-box">
+  <div class="grammar-title">③ 강조 구문: It is/was ~ that/who …</div>
+  <div class="grammar-desc">문장의 특정 성분(주어·목적어·부사어)을 강조할 때 <b>It is/was + 강조 대상 + that/who + 나머지</b> 구조를 씁니다.</div>
+  <div class="grammar-ex">It was <u>Mjolnir</u> that the three gods liked most.</div>
+  <div class="grammar-ex-kr">세 신들이 가장 좋아한 것은 바로 묠니르였다. (목적어 강조)</div>
+  <div class="grammar-ex">It is <u>we</u> who are the finest smiths.</div>
+  <div class="grammar-ex-kr">최고의 대장장이는 바로 우리입니다. (주어 강조)</div>
+  <div class="grammar-ex">It was <u>yesterday</u> that I met him.</div>
+  <div class="grammar-ex-kr">내가 그를 만난 것은 바로 어제였다. (부사어 강조)</div>
+</div>
+</div><!-- end tab 2 -->
+
+<!-- ④ 문법연습 -->
+<div class="tab-content">
+<div class="section-title">📝 문법 연습문제</div>
+
+<div class="quiz-item" id="u2gq1"><div class="quiz-q"><span class="quiz-type-badge">빈칸채우기</span> 1. 다음 빈칸에 알맞은 형태를 쓰시오.<br><br>The sad movie made me _______ (cry).</div><input class="fill-input" id="u2gq1_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u2gq1_inp','cry','u2gq1_fb')">확인</button><div class="feedback" id="u2gq1_fb" style="display:none"></div><div class="hint-text">💡 해설: 사역동사 make + 목적어 + <b>동사원형</b></div><button class="reset-btn" onclick="resetQuiz('u2gq1',['u2gq1_inp'])">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq2"><div class="quiz-q"><span class="quiz-type-badge">선다형</span> 2. 빈칸에 알맞은 것을 고르시오.<br><br>What _______ you feel so happy today?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u2gq2_fb','u2gq2')">① make</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u2gq2_fb','u2gq2')">② makes</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u2gq2_fb','u2gq2')">③ made</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u2gq2_fb','u2gq2')">④ making</button><div class="feedback" id="u2gq2_fb" style="display:none">✓ 정답: ② makes — What이 주어(단수) → makes / make + O + 동사원형</div><button class="reset-btn" onclick="resetQuiz('u2gq2')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq3"><div class="quiz-q"><span class="quiz-type-badge">선다형</span> 3. Do you mind if ~?에 대한 대답으로 <b>허락</b>을 나타내는 것은?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u2gq3_fb','u2gq3')">① Yes, I do.</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u2gq3_fb','u2gq3')">② No, not at all.</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u2gq3_fb','u2gq3')">③ Yes, of course I mind.</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u2gq3_fb','u2gq3')">④ I'm sorry, but I do mind.</button><div class="feedback" id="u2gq3_fb" style="display:none">✓ 정답: ② No, not at all. — mind = '꺼리다' → No = 꺼리지 않는다 = 괜찮다</div><button class="reset-btn" onclick="resetQuiz('u2gq3')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq4"><div class="quiz-q"><span class="quiz-type-badge">빈칸채우기</span> 4. 다음 빈칸에 알맞은 말을 쓰시오.<br><br>Do you _______ if I use your pen?</div><input class="fill-input" id="u2gq4_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u2gq4_inp','mind','u2gq4_fb')">확인</button><div class="feedback" id="u2gq4_fb" style="display:none"></div><div class="hint-text">💡 해설: Do you mind if ~? = ~해도 될까요?</div><button class="reset-btn" onclick="resetQuiz('u2gq4',['u2gq4_inp'])">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq5"><div class="quiz-q"><span class="quiz-type-badge">틀린 곳 고치기</span> 5. 밑줄 친 부분 중 어법상 틀린 것은?<br><br>①<u>It</u> was ②<u>Mjolnir</u> ③<u>who</u> the three gods liked most. They thought ④<u>it</u> was the best treasure.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'c','u2gq5_fb','u2gq5')">① It</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'c','u2gq5_fb','u2gq5')">② Mjolnir</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'c','u2gq5_fb','u2gq5')">③ who</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'c','u2gq5_fb','u2gq5')">④ it</button><div class="feedback" id="u2gq5_fb" style="display:none">✓ 정답: ③ who → that — 강조 구문에서 선행사가 사물(Mjolnir)이면 that을 씁니다.</div><button class="reset-btn" onclick="resetQuiz('u2gq5')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq6"><div class="quiz-q"><span class="quiz-type-badge">문장완성</span> 6. 주어진 단어를 활용해 강조 구문으로 바꾸시오.<br><br>원문: Thor liked Mjolnir most.<br>→ It was _______ that Thor liked most.</div><input class="fill-input" id="u2gq6_inp" placeholder="정답 입력"><button class="check-btn" onclick="checkFill('u2gq6_inp','Mjolnir','u2gq6_fb')">확인</button><div class="feedback" id="u2gq6_fb" style="display:none"></div><div class="hint-text">💡 해설: 목적어 Mjolnir를 It was ~ that 사이에 넣어 강조합니다.</div><button class="reset-btn" onclick="resetQuiz('u2gq6',['u2gq6_inp'])">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2gq7"><div class="quiz-q"><span class="quiz-type-badge">선다형</span> 7. 빈칸에 알맞은 것은?<br><br>Nothing can make treasures _______ fine _______ theirs.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u2gq7_fb','u2gq7')">① more / than</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u2gq7_fb','u2gq7')">② as / as</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u2gq7_fb','u2gq7')">③ so / that</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u2gq7_fb','u2gq7')">④ the / of</button><div class="feedback" id="u2gq7_fb" style="display:none">✓ 정답: ② as / as — '~만큼 …한'의 원급 비교: as + 형용사/부사 + as</div><button class="reset-btn" onclick="resetQuiz('u2gq7')">↺ 다시 풀기</button></div>
+
+</div><!-- end tab 3 -->
+
+<!-- ⑤ 본문이해 -->
+<div class="tab-content">
+<div class="section-title">📖 본문이해 문제</div>
+
+<div class="quiz-item" id="u2rq1"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 1. Loki cut off Thor's wife's golden hair as a prank. (T / F)</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'T','u2rq1_fb','u2rq1')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'T','u2rq1_fb','u2rq1')">F (거짓)</button><div class="feedback" id="u2rq1_fb" style="display:none">✓ 정답: T — 본문에서 "He knew only Loki could do such a terrible thing."으로 로키의 장난임을 알 수 있습니다.</div><button class="reset-btn" onclick="resetQuiz('u2rq1')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq2"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 2. Loki told the sons of Ivaldi that Brokk and his brother were better smiths to make them compete. (T / F)</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'T','u2rq2_fb','u2rq2')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'T','u2rq2_fb','u2rq2')">F (거짓)</button><div class="feedback" id="u2rq2_fb" style="display:none">✓ 정답: T — 로키는 이발디의 아들들에게 브로크가 더 훌륭한 대장장이라고 말해 경쟁을 유도했습니다.</div><button class="reset-btn" onclick="resetQuiz('u2rq2')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq3"><div class="quiz-q"><span class="quiz-type-badge">T/F</span> 3. The gods chose the treasures from Ivaldi's sons as the best. (T / F)</div><button class="choice-btn" data-val="T" onclick="checkChoice(this,'F','u2rq3_fb','u2rq3')">T (참)</button><button class="choice-btn" data-val="F" onclick="checkChoice(this,'F','u2rq3_fb','u2rq3')">F (거짓)</button><div class="feedback" id="u2rq3_fb" style="display:none">✓ 정답: F — 신들이 최고로 선택한 것은 브로크의 망치 묠니르(Mjolnir)였습니다.</div><button class="reset-btn" onclick="resetQuiz('u2rq3')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq4"><div class="quiz-q"><span class="quiz-type-badge">내용일치</span> 4. 다음 중 이발디의 아들들이 만든 토르를 위한 선물은?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'d','u2rq4_fb','u2rq4')">① 절대 빗나가지 않는 창</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'d','u2rq4_fb','u2rq4')">② 천 조각으로 변하는 배</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'d','u2rq4_fb','u2rq4')">③ 황금 팔찌</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'d','u2rq4_fb','u2rq4')">④ 흘러내리는 황금 머리카락</button><div class="feedback" id="u2rq4_fb" style="display:none">✓ 정답: ④ — 이발디의 아들들이 토르를 위해 만든 것은 "flowing golden hair"(황금 머리카락)입니다. ①은 오딘용, ②는 프레이용.</div><button class="reset-btn" onclick="resetQuiz('u2rq4')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq5"><div class="quiz-q"><span class="quiz-type-badge">내용일치</span> 5. 브로크가 프레이에게 준 선물에 대한 설명으로 옳은 것은?</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'c','u2rq5_fb','u2rq5')">① 던지면 항상 돌아오는 망치였다.</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'c','u2rq5_fb','u2rq5')">② 매 9일 밤마다 황금 반지를 만드는 팔찌였다.</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'c','u2rq5_fb','u2rq5')">③ 어떤 말보다 빠르게 마차를 끌 수 있는 돼지였다.</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'c','u2rq5_fb','u2rq5')">④ 천 조각으로 변하는 큰 배였다.</button><div class="feedback" id="u2rq5_fb" style="display:none">✓ 정답: ③ — 브로크가 프레이에게 준 돼지는 "any horse"보다 빠르게 마차를 끌 수 있었습니다.</div><button class="reset-btn" onclick="resetQuiz('u2rq5')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq6"><div class="quiz-q"><span class="quiz-type-badge">순서배열</span> 6. 이야기의 사건을 순서에 맞게 배열하시오.<br><br>(A) 브로크와 이발디의 아들들이 각각 세 가지 보물을 만들었다.<br>(B) 로키가 토르의 아내의 황금 머리카락을 잘랐다.<br>(C) 신들이 묠니르를 최고의 보물로 선택했다.<br>(D) 로키가 두 대장장이 팀을 찾아가 경쟁을 붙였다.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u2rq6_fb','u2rq6')">① A-B-D-C</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u2rq6_fb','u2rq6')">② B-D-A-C</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u2rq6_fb','u2rq6')">③ D-B-A-C</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u2rq6_fb','u2rq6')">④ B-A-D-C</button><div class="feedback" id="u2rq6_fb" style="display:none">✓ 정답: ② B-D-A-C — 머리카락 절단→경쟁 유도→보물 제작→묠니르 선택</div><button class="reset-btn" onclick="resetQuiz('u2rq6')">↺ 다시 풀기</button></div>
+
+<div class="quiz-item" id="u2rq7"><div class="quiz-q"><span class="quiz-type-badge">빈칸완성</span> 7. 다음 빈칸에 들어갈 알맞은 단어는?<br><br>The gods thought the hammer Mjolnir would _______ them from their enemies.</div><button class="choice-btn" data-val="a" onclick="checkChoice(this,'b','u2rq7_fb','u2rq7')">① produce</button><button class="choice-btn" data-val="b" onclick="checkChoice(this,'b','u2rq7_fb','u2rq7')">② protect</button><button class="choice-btn" data-val="c" onclick="checkChoice(this,'b','u2rq7_fb','u2rq7')">③ prove</button><button class="choice-btn" data-val="d" onclick="checkChoice(this,'b','u2rq7_fb','u2rq7')">④ provide</button><div class="feedback" id="u2rq7_fb" style="display:none">✓ 정답: ② protect — protect A from B: B로부터 A를 보호하다</div><button class="reset-btn" onclick="resetQuiz('u2rq7')">↺ 다시 풀기</button></div>
+
+</div><!-- end tab 4 -->
+
+<!-- ⑥ 서술형 -->
+<div class="tab-content">
+<div class="section-title">✏️ 서술형</div>
+<div class="quiz-item"><div class="quiz-q"><b>서술형 1.</b> 로키가 이발디의 아들들과 브로크 모두를 찾아가 경쟁을 붙인 이유를 <b>우리말</b>로 쓰시오.<br><span style="font-size:12px;color:#888;">조건: 본문 내용을 바탕으로 2문장 이내</span></div><div class="writing-lines"><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span></div><button class="toggle-ans-btn" onclick="toggleAns(this,'u2ans1')">📋 모범답안 보기</button><div class="model-ans" id="u2ans1"><b>모범답안:</b> 로키는 토르의 아내를 위한 황금 머리카락을 얻기 위해 최고의 대장장이를 찾아야 했다. 그는 두 대장장이 집단이 서로 경쟁하게 만들어 최고 품질의 보물 여섯 가지를 얻어낼 수 있었다.</div></div>
+<div class="quiz-item"><div class="quiz-q"><b>서술형 2.</b> 다음 조건에 맞게 영어 문장을 완성하시오.<br><span style="font-size:12px;color:#888;">조건: ① 강조 구문(It was ~ that …) 활용 ② 30단어 내외 ③ 묠니르의 특징 두 가지 이상 포함</span><br><br><span style="font-family:'EB Garamond',serif;font-size:15px;color:var(--navy);">It was Mjolnir that the gods chose as the best treasure because ___________________________.</span></div><div class="writing-lines"><span class="writing-line"></span><span class="writing-line"></span><span class="writing-line"></span></div><button class="toggle-ans-btn" onclick="toggleAns(this,'u2ans2')">📋 모범답안 보기</button><div class="model-ans" id="u2ans2"><b>모범답안:</b> It was Mjolnir that the gods chose as the best treasure because <u>it always comes back when thrown, and nothing can ever break it. They believed it would protect them from their enemies.</u></div></div>
+</div><!-- end tab 5 -->
+
+<!-- ⑦ 정답지 -->
+<div class="tab-content">
+<div class="section-title">✅ 문법 연습문제 정답 (④)</div>
+<table class="ans-table"><tr><th>문항</th><th>정답</th><th>핵심 포인트</th></tr><tr><td>1</td><td>cry</td><td>사역동사 make + 목적어 + 동사원형</td></tr><tr><td>2</td><td>② makes</td><td>What(단수 주어) → makes / make + O + 동사원형</td></tr><tr><td>3</td><td>② No, not at all.</td><td>mind = 꺼리다 → No = 괜찮다(허락)</td></tr><tr><td>4</td><td>mind</td><td>Do you mind if ~? = ~해도 될까요?</td></tr><tr><td>5</td><td>③ who → that</td><td>강조 구문에서 사물 선행사 → that</td></tr><tr><td>6</td><td>Mjolnir</td><td>목적어 강조: It was + 강조 대상 + that + 나머지</td></tr><tr><td>7</td><td>② as / as</td><td>원급 비교: as + 형용사 + as</td></tr></table>
+<div class="section-title">✅ 본문이해 문제 정답 (⑤)</div>
+<table class="ans-table"><tr><th>문항</th><th>정답</th><th>근거</th></tr><tr><td>1 (T/F)</td><td>T</td><td>로키의 장난으로 머리카락이 사라짐 (본문 1)</td></tr><tr><td>2 (T/F)</td><td>T</td><td>이발디 아들들에게 경쟁 유도 (본문 2)</td></tr><tr><td>3 (T/F)</td><td>F</td><td>브로크의 묠니르가 최고로 선택됨 (본문 3)</td></tr><tr><td>4 (객관식)</td><td>④</td><td>이발디 → 토르: 황금 머리카락 (본문 3)</td></tr><tr><td>5 (객관식)</td><td>③</td><td>브로크 → 프레이: 말보다 빠른 돼지 (본문 3)</td></tr><tr><td>6 (순서)</td><td>② B-D-A-C</td><td>머리카락절단→경쟁유도→보물제작→묠니르선택</td></tr><tr><td>7 (빈칸)</td><td>② protect</td><td>protect A from B (본문 3)</td></tr></table>
+<div class="section-title">✅ 서술형 모범답안 (⑥)</div>
+<div class="grammar-box"><div class="grammar-title">서술형 1</div><div class="grammar-desc">로키는 토르의 아내를 위한 황금 머리카락을 얻기 위해 최고의 대장장이를 찾아야 했다. 그는 이발디의 아들들과 브로크 모두에게 경쟁심을 자극하여 최고 품질의 보물 여섯 가지를 얻어낼 수 있었다.</div></div>
+<div class="grammar-box"><div class="grammar-title">서술형 2</div><div class="grammar-ex">It was Mjolnir that the gods chose as the best treasure because it always comes back when thrown, and nothing can ever break it. They believed it would protect them from their enemies.</div><div class="grammar-ex-kr">던지면 항상 돌아오고 절대 부서지지 않아서, 신들은 묠니르를 최고의 보물로 선택했다.</div></div>
+</div><!-- end tab 6 -->
+
+</div><!-- end unit2 -->
+</main>
+</div>
+<script>
+window.onload = function() {
+  showUnit('unit1');
+};
+</script>
+</body>
+</html>
